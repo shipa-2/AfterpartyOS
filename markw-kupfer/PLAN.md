@@ -1,6 +1,6 @@
 # Xiaomi Redmi 4 Prime (`markw`) — AfterpartyOS/Kupfer plan
 
-Last updated: 2026-12-26.
+Last updated: 2026-12-27.
 
 Goal: port AfterpartyOS (Kupfer-based, Plasma Mobile) to Xiaomi Redmi 4 Prime
 (`markw`, MSM8953), including the rear PMI8950 flashlight/torch, with no UART
@@ -11,50 +11,63 @@ RX/TX assumption.
 | Checkpoint | Status |
 | --- | --- |
 | CP1 — Import markw kernel config + PMI8950 torch patches | done |
-| CP2 — Cross-build `linux-msm8953` 7.1.3 + markw DTB + torch module | done on host x86_64; `linux-msm8953-7.1.3-1` built |
-| CP3 — Build markw device + firmware placeholder packages | done on host; `device-msm8953-xiaomi-markw-0.1-1`, `firmware-msm8953-xiaomi-markw-0.1-1` |
-| CP4 — Build flashable markw image via AfterpartyOS pipeline | local KBS host build done (`msm8953-xiaomi-markw-plasma-mobile-full.img`, complete `aboot.bin` with qhypstub/lk2nd); CI run pending |
-| CP5 — Verify boot/display/touch on markw hardware | pending (fastboot device not enumerated during last check; local image built, unflashed) |
-| CP6 — Verify flashlight/torch (`white:flash`) on hardware | pending |
-| CP7 — Verify Wi-Fi/Bluetooth/audio/modem/GPS/camera/charger/suspend | pending |
-| CP8 — Add real vendor GPU zap firmware to a private/production image | pending |
+| CP2 — Cross-build `linux-msm8953` 7.1.3 + markw DTB + torch module | done on host x86_64; local build `7.1.3-1`; repo now carries panel/touch/torch-label patches `0003`–`0005` (rebuild pending) |
+| CP3 — Build markw device + firmware placeholder packages | done; deviceinfo now drops lk2nd/qhypstub, adds `panel_mdss_r63350` early module; firmware remains placeholder (vendor blobs not committed) |
+| CP4 — Build flashable markw image via AfterpartyOS pipeline | local KBS host build done; CI run pending |
+| CP5 — Verify boot/display/touch on markw hardware | **boot/display/SSH/GPU verified**; touch driver binds (physical gesture confirmation pending) |
+| CP6 — Verify flashlight/torch on hardware | **partial**: `white:torch` on/off brightness toggle works in sysfs; driver label patch `0005` pending rebuild; visual/Plasma tile check pending |
+| CP7 — Verify Wi-Fi/Bluetooth/audio/modem/GPS/camera/charger/suspend | pending (battery was at 3.49 V / 1% charging during bring-up) |
+| CP8 — Add real vendor GPU zap firmware to a private/production image | **done on live test unit** by copying `a506_zap.*` from stock `cust` partition to `/lib/firmware/qcom/msm8953/xiaomi/markw/`; repo keeps placeholder only |
 
-## First flash attempt (2026-12-26)
+## Working hardware facts (2026-12-26/27)
 
-- Flashed `aboot.bin` (40M, lk2nd+qhypstub+Android boot image) to `boot`
-  and verified RAW-only sparse `userdata` (8.5G) to markw.
-- First boot: host briefly enumerated a Kupfer USB gadget
-  (`1d6b:0104`, Product `Arch Linux ARM`, RNDIS interface) for ~0.5 s, then
-  it disconnected and did not reappear; no fastboot device afterward.
-- Follow-up test flashing plain `aboot.img` over the lk2nd boot layout made the
-  phone show a MI-logo bootloop (expected if lk2nd/qhypstub is required).
-- Next: re-enter fastboot (`Volume Down + Power`) and restore the lk2nd boot
-  image; collect logs via USB/network or lk2nd fastboot (`oem log`) and debug
-  why the booted kernel resets/disconnects. No UART RX/TX is available.
+- **Flashing/boot:** plain Android boot image (`aboot.img`) flashed to `boot`
+  boots directly from the stock bootloader. No `lk2nd` in `/proc/device-tree`
+  or cmdline. Combined `lk2nd+qhypstub+aboot.bin` did not boot on this unit.
+  `deviceinfo_lk2nd` was removed.
+- **Display:** `soc@0/display-subsystem@1a00000/dsi@1a94000/panel@0` with
+  `compatible = "mdss,r63350"` binds `panel-mdss-r63350` (`panel-r63350`);
+  `card0-DSI-1` connected/enabled, mode `1080x1920`, backlight 2048/4095.
+  Plasma Mobile lockscreen starts.
+- **Touch:** `edt-ft5336` at i2c-2 `0x38` (`edt,edt-ft5336`,
+  `edt,edt-ft5306`) binds `edt-ft5x06`; input `generic ft5x06 (51)` on
+  `event1`.
+- **GPU:** after copying the phone's stock `a506_zap.mdt/b00/b01/b02` from
+  the `cust`/vendor partition (LABEL `vendor`, files under `/firmware/`) into
+  `/lib/firmware/qcom/msm8953/xiaomi/markw/`, Adreno 506 initializes with no
+  zap-shader error; `/dev/dri/renderD128` exists and KWin selects the DRM
+  backend. Without these files, the kernel logs
+  `Unable to load .../a506_zap.mdt` and falls back to software rendering.
+- **USB/SSH:** RNDIS gadget `1d6b:0104`, `usb0` = `172.16.42.1/24`.
+- **Torch:** PMI8950 driver loads; current LED name is `white:torch` (driver
+  hardcodes it in `0001`; patch `0005` honors the DT label `white:flash`).
+  `multi_intensity = "4 4"`, `brightness = 4` -> `0` works in sysfs.
+- **Battery:** 3.49 V / 1%, `Charging`; earlier USB dropouts coincided with
+  near-empty battery. Keep the phone on USB power during heavy bring-up.
 
-## Flashlight patch checkpoint
+## Fixes in the kernel package
 
-- Driver: `afterparty/pkgbuilds/linux/msm8953/0001-leds-qcom-pmi8950-torch-and-dts.patch`
-- Markw DTS: `afterparty/pkgbuilds/linux/msm8953/0002-arm64-dts-msm8953-xiaomi-markw-enable-pmi8950-flash-led.patch`
-- Kconfig: `CONFIG_LEDS_QCOM_PMI8950_TORCH=m` in `linux/msm8953/extra_config`
-- Built module confirmed in kernel package:
-  `usr/lib/modules/7.1.3-msm8953/kernel/drivers/leds/leds-qcom-pmi8950-torch.ko`
-- Expected sysfs label: `/sys/class/leds/white:flash` (DT `label = "white:flash"`).
-- Hardware test pending; no UART output available.
+- `0001-leds-qcom-pmi8950-torch-and-dts.patch` — PMI8950 torch driver (from
+  Kostiantyn Andriiuk's xiaomi-vince work; headers preserved)
+- `0002-arm64-dts-msm8953-xiaomi-markw-enable-pmi8950-flash-led.patch` —
+  enables flash node with label `white:flash`
+- `0003-arm64-dts-msm8953-xiaomi-markw-use-mdss-r63350-panel.patch` —
+  selects `mdss,r63350` panel
+- `0004-arm64-dts-msm8953-xiaomi-markw-enable-ft5336-touchscreen.patch` —
+  enables FT5336/FT5306 touchscreen (`status = "okay"`)
+- `0005-leds-qcom-pmi8950-torch-honor-devicetree-label.patch` — uses DT
+  `label` property for the LED name (`white:flash`)
 
 ## Open questions / next steps
 
-- [ ] Check markw in fastboot (`fastboot devices -l`) and capture `getvar`
-  product/partition details when connected; local image is at
-  `lavender-kupfer/.cache/images/msm8953-xiaomi-markw-plasma-mobile-full.img`
-  (built 2026-12-26, not yet flashed).
-- [x] Include `boot-qhypstub-git` dependency so lk2nd `aboot.bin` is complete
-  (41,748,480 bytes; boot filesystem contains lk2nd.img, qhypstub.bin and aboot.img).
-- [ ] Verify image boots with display/touch; check the markw DTS for
-  simpledrm/panel and touch node wiring; add any missing patches from on-device
-  logs.
-- [ ] Test torch via `multi_intensity` / `brightness` on `/sys/class/leds/white:flash`.
-- [ ] Obtain `a506_zap.mdt` and `a506_zap.b02` from the phone's own firmware for
-  GPU acceleration; do not commit vendor files.
-- [ ] Test modem/calls/SMS/data, Wi-Fi/Bluetooth, audio, cameras, charger,
-  suspend once basic boot is confirmed.
+- [ ] Confirm physical touch gestures on the Plasma lockscreen.
+- [ ] Rebuild kernel/device packages with patches `0003`–`0005` and the
+      updated `deviceinfo_modules_initfs` (`panel_mdss_r63350`), build a fresh
+      image, and verify out-of-the-box boot without manual DTB editing.
+- [ ] Verify LED appears as `white:flash` after patch `0005` and test Plasma
+      torch toggle (visual confirmation).
+- [ ] Document/extract stock `cust` firmware copy step for production images
+      without committing vendor files (see `markw-kupfer/docs/TESTING.md`).
+- [ ] Test Wi-Fi, Bluetooth, audio, modem/calls/SMS/data, GPS, cameras,
+      charging/battery endurance and suspend.
+- [ ] Run self-hosted CI workflow and attach markw artifacts/release.

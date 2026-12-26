@@ -39,6 +39,9 @@ source=(
     extra_config
     0001-leds-qcom-pmi8950-torch-and-dts.patch
     0002-arm64-dts-msm8953-xiaomi-markw-enable-pmi8950-flash-led.patch
+    0003-arm64-dts-msm8953-xiaomi-markw-use-mdss-r63350-panel.patch
+    0004-arm64-dts-msm8953-xiaomi-markw-enable-ft5336-touchscreen.patch
+    0005-leds-qcom-pmi8950-torch-honor-devicetree-label.patch
     linux.preset
     60-linux.hook
     90-linux.hook
@@ -49,6 +52,9 @@ sha512sums=(
     ab1da5b35c2bfc65be56b670cf46018fd89c3c3e94df50d588b4d0fcd598958be17f7442c9f20a942b6442bfbd0700e5c47cf19ae12e97e8d9a0b72bf8079ac8
     51336927c997eb2a636fcc34d85021077790621d1728d895da3453c89f011cb58b82afb40400da306dad331a92bbb7b8cdc690adac1c02fe5aadb042c3d94e71
     10441d7bc7817278c12ecfe2eeee3570d0c94b88ae86bc3d7e7f01873c79df6bf157bcd7fdb14c47048ebd58e0013f3dc98e8b54b44831b0eb2b2dcc7cab3749
+    cab6873c954bf710b9181130c0e730dfffb012274b94071127f6158180b820781e9cd726bc38454e4fa74835913b8fb9edae1cb019bc15fd08356147c402c005
+    5c0dc335dc8f50fad06a9b92dd1fdee4efa2f9b2a2c4ee0656991ef4254d783f63ffb76bee9d044159a7548c12f0f7e0495beb93ec1958aae79774597a1c90a7
+    af8d8ac705506a64477528820029797d9aac8b9e43521b2c4b84051334387444717fcad71b564976fb26e6f7fc33db76005532422fe9904478eeabbe80473cd2
     a492aae17ee4a316ce03faf9f1b284b2529c485f4b092cc4a1f865a6c68d482fd356fd30efa296c116975a3bdf3922f5bf03912a8d0e76f4ab24aa6ab9f8c276
     7ad5be75ee422dda3b80edd2eb614d8a9181e2c8228cd68b3881e2fb95953bf2dea6cbe7900ce1013c9de89b2802574b7b24869fc5d7a95d3cc3112c4d27063a
     b6b3ddd1a3c1e33341aa43a6cbe205c81c13ca6632fa7e553152d71b5fe45bdf44aea099514ccd1d78055a4656bf0ac3c7cb2f3a14abb2a5ab8872a7dcacff08
@@ -63,6 +69,9 @@ prepare() {
     cd "$srcdir/${_srcname}"
     patch -Np1 -i "$srcdir/0001-leds-qcom-pmi8950-torch-and-dts.patch"
     patch -Np1 -i "$srcdir/0002-arm64-dts-msm8953-xiaomi-markw-enable-pmi8950-flash-led.patch"
+    patch -Np1 -i "$srcdir/0003-arm64-dts-msm8953-xiaomi-markw-use-mdss-r63350-panel.patch"
+    patch -Np1 -i "$srcdir/0004-arm64-dts-msm8953-xiaomi-markw-enable-ft5336-touchscreen.patch"
+    patch -Np1 -i "$srcdir/0005-leds-qcom-pmi8950-torch-honor-devicetree-label.patch"
     cp "$srcdir/config-msm8953.aarch64" .config
     cat "$srcdir/extra_config" >> .config
     make LLVM=1 olddefconfig

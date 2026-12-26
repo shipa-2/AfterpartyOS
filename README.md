@@ -38,27 +38,28 @@ evidence, independent of any other distribution or port.
 ## Device feature matrix
 
 Statuses below are **AfterpartyOS-only**: `Verified` means tested on that exact
-device/panel under AfterpartyOS/Kupfer; `Built` means code cross-built but not
+device/panel under AfterpartyOS/Kupfer; `Partial` means verified with a named
+limitation or pending confirmation; `Built` means code cross-built but not
 tested on hardware; `Open` means investigated with a known blocker; `Unverified`
 means no on-device test yet. Detailed evidence and next steps are in
 [`docs/DEVICE_FEATURES.md`](docs/DEVICE_FEATURES.md).
 
 | Feature | `lavender` — Shenchao | `lavender` — BOE/Tianma | `markw` |
 | --- | --- | --- | --- |
-| Boot to Plasma Mobile | **Verified** | Unverified (alternate DTBs built) | Built, Unverified |
-| Display | **Verified** | Unverified | Unverified |
-| Touch | **Verified** | Unverified | Unverified |
-| GPU acceleration | **Verified** (needs `a512_zap.mbn`) | Unverified | Unverified (vendor zap needed) |
-| USB networking / SSH | **Verified** (`usb0`, `172.16.42.1`) | Unverified | Unverified |
+| Boot to Plasma Mobile | **Verified** | Unverified (alternate DTBs built) | **Verified** (Plasma Mobile lockscreen) |
+| Display | **Verified** | Unverified | **Verified** (`mdss,r63350`, 1080x1920) |
+| Touch | **Verified** | Unverified | **Partial** (EDT FT5336 driver binds, `event1`; gesture check pending) |
+| GPU acceleration | **Verified** (needs `a512_zap.mbn`) | Unverified | **Verified** (stock `a506_zap.*` from `cust` partition) |
+| USB networking / SSH | **Verified** (`usb0`, `172.16.42.1`) | Unverified | **Verified** (`usb0`, `172.16.42.1`) |
 | UART console | **Verified** (`/dev/ttyUSB0`) | Unverified | Unavailable on test unit |
-| Flashing + sparse userdata | **Verified** (RAW-only sparse) | Unverified | Unverified |
+| Flashing + sparse userdata | **Verified** (RAW-only sparse) | Unverified | **Verified** (plain boot image + RAW-only sparse) |
 | Wi-Fi | **Verified** | Unverified | Unverified |
 | Bluetooth | **Verified** | Unverified | Unverified |
 | Modem / calls / SMS / data | **Open** (modem+SIM seen; stays offline, `DeviceNotReady`) | Unverified | Unverified |
 | GPS | **Broken** | Unverified | Unverified |
 | Audio | **Verified** | Unverified | Unverified |
 | Cameras | **Verified** (rear S5KGM1 + front OV13855, preview/stills) | Unverified | Unverified |
-| Flashlight | **Verified** (`white:flash`) | Unverified | **Built** (PMI8950 torch; hardware test pending) |
+| Flashlight | **Verified** (`white:flash`) | Unverified | **Partial** (PMI8950 sysfs on/off works; label patch/visual confirmation pending) |
 | Charging / battery | **Verified** | Unverified | Unverified |
 | Suspend | **Verified** | Unverified | Unverified |
 

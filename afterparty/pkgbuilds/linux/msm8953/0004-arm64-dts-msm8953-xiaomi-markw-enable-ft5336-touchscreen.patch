@@ -1,0 +1,10 @@
+diff --git a/arch/arm64/boot/dts/qcom/msm8953-xiaomi-markw.dts b/arch/arm64/boot/dts/qcom/msm8953-xiaomi-markw.dts
+@@ -240,7 +240,7 @@
+ };
+ 
+ &ft5406_ts {
+-	status = "disabled";
++	status = "okay";
+ 
+ 	compatible = "edt,edt-ft5336", "edt,edt-ft5306";
+ 	touchscreen-size-x = <1080>;

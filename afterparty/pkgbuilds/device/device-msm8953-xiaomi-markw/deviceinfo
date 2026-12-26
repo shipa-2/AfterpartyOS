@@ -31,6 +31,5 @@ deviceinfo_flash_sparse="true"
 
 deviceinfo_partitions_data="/dev/disk/by-partlabel/userdata"
 deviceinfo_partitions_microsd="/dev/mmcblk1"
-deviceinfo_lk2nd="true"
 deviceinfo_kernel_cmdline="msm.prefer_mdp5=false console=ttyMSM0,115200n8"
-deviceinfo_modules_initfs="msm edt_ft5x06 goodix_ts panel_xiaomi_boe_ili9885 panel_xiaomi_ebbg_r63350 panel_xiaomi_nt35532 panel_xiaomi_otm1911 panel_xiaomi_tianma_nt35596 panel_xiaomi_ysl_ili7807d panel_xiaomi_ysl_ili9881c"
+deviceinfo_modules_initfs="msm panel_mdss_r63350 edt_ft5x06 goodix_ts panel_xiaomi_boe_ili9885 panel_xiaomi_ebbg_r63350 panel_xiaomi_nt35532 panel_xiaomi_otm1911 panel_xiaomi_tianma_nt35596 panel_xiaomi_ysl_ili7807d panel_xiaomi_ysl_ili9881c"

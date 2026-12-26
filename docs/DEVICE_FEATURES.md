@@ -14,20 +14,20 @@ Status key:
 
 | Feature | `lavender` Shenchao (SDM660) | `lavender` BOE / Tianma | `markw` (MSM8953) |
 | --- | --- | --- | --- |
-| Boot to Plasma Mobile | Verified — Plasma Mobile boots from Android v0 boot image with appended DTB | Unverified — DTBs/initramfs built only | Built, Unverified — kernel `7.1.3-1` + DTB cross-built; image test pending |
-| Display | Verified — Shenchao panel initializes and renders | Unverified | Unverified — markw DTB built; panel test pending |
-| Touch | Verified — works in Plasma Mobile | Unverified | Unverified — touch nodes need hardware check |
-| GPU acceleration | Verified — Adreno acceleration with `a512_zap.mbn` in initramfs; software fallback without it | Unverified | Unverified — vendor `a506_zap.mdt`/`.b02` must come from phone |
-| USB networking / SSH | Verified — `usb0` SSH at `172.16.42.1` used for debugging | Unverified | Unverified |
+| Boot to Plasma Mobile | Verified — Plasma Mobile boots from Android v0 boot image with appended DTB | Unverified — DTBs/initramfs built only | **Verified** — stock bootloader boots plain `aboot.img` directly (no lk2nd); Plasma Mobile lockscreen starts |
+| Display | Verified — Shenchao panel initializes and renders | Unverified | **Verified** — `mdss,r63350` binds `panel-mdss-r63350`; `card0-DSI-1` connected/enabled 1080x1920, backlight on |
+| Touch | Verified — works in Plasma Mobile | Unverified | **Partial** — `edt-ft5336` at i2c-2 `0x38` binds `edt_ft5x06`; input `generic ft5x06 (51)` on `event1`; physical gesture check pending |
+| GPU acceleration | Verified — Adreno acceleration with `a512_zap.mbn` in initramfs; software fallback without it | Unverified | **Verified** — Adreno 506 init with phone's own `a506_zap.{mdt,b00,b01,b02}` copied from stock `cust`/vendor partition; no zap error, `/dev/dri/renderD128`, KWin uses DRM backend |
+| USB networking / SSH | Verified — `usb0` SSH at `172.16.42.1` used for debugging | Unverified | **Verified** — RNDIS `usb0` `172.16.42.1`, SSH used for bring-up |
 | UART console | Verified — `/dev/ttyUSB0`, 115200 8N1 | Unverified | Unavailable on the test unit (no RX/TX wired) |
-| Flashing | Verified — `boot` + `vbmeta` + RAW-only sparse `userdata`; `make_sparse.py`/`check_sparse.py` verified | Unverified | Unverified — do not flash unverified artifacts |
+| Flashing | Verified — `boot` + `vbmeta` + RAW-only sparse `userdata`; `make_sparse.py`/`check_sparse.py` verified | Unverified | **Verified** — plain boot image to `boot` + RAW-only sparse `userdata`; device boots |
 | Wi-Fi | Verified — user-confirmed working on lavender | Unverified | Unverified |
 | Bluetooth | Verified — user-confirmed working on lavender | Unverified | Unverified |
 | Modem / calls / SMS / data | Open — ModemManager sees modem, IMEI, SIM in slot 2 and `rmnet_ipa0`, but DMS stays `offline` with `DeviceNotReady`; calls/data do not work yet | Unverified | Unverified |
 | GPS | Broken — user-reported not working on lavender | Unverified | Unverified |
 | Audio | Verified — user-confirmed working end-to-end | Unverified | Unverified |
 | Cameras | Verified — rear S5KGM1 + front OV13855 probe, capture, binned preview, full-res stills and rotation (270°/90°) accepted in Plasma Camera | Unverified | Unverified |
-| Flashlight | Verified — LED `white:flash` on/off works; Plasma tile check previously pending | Unverified | Built — PMI8950 dual-channel torch driver (`leds-qcom-pmi8950-torch.ko`) and DTB `white:flash` node cross-built; hardware test pending |
+| Flashlight | Verified — LED `white:flash` on/off works; Plasma tile check previously pending | Unverified | **Partial** — PMI8950 driver loads, current LED `white:torch` toggles `multi_intensity`/`brightness` 4→0 in sysfs; patch `0005` honors DT label `white:flash`; visual/Plasma tile check pending |
 | Charging / battery | Verified — user-confirmed working | Unverified | Unverified |
 | Suspend | Verified — user-confirmed working | Unverified | Unverified |
 

@@ -18,13 +18,15 @@ distribution) is in [`../docs/DEVICE_FEATURES.md`](../docs/DEVICE_FEATURES.md).
 | --- | --- | --- | --- | --- |
 | `lavender` (default) | Xiaomi Redmi Note 7 Shenchao (`sdm660-xiaomi-lavender-shenchao`) | SDM660 | Plasma Mobile | CI image build; hardware support tracked in [`../lavender-kupfer/`](../lavender-kupfer/) |
 | `lavender-boe` / `lavender-tianma` | Other Redmi Note 7 panel variants | SDM660 | Plasma Mobile | CI image build; hardware-unverified variants |
-| `markw` | Xiaomi Redmi 4 Prime (`msm8953-xiaomi-markw`) | MSM8953 | Plasma Mobile | Kernel/device packages cross-built; image/hardware validation pending |
+| `markw` | Xiaomi Redmi 4 Prime (`msm8953-xiaomi-markw`) | MSM8953 | Plasma Mobile | Hardware boot/display/SSH/GPU verified on test unit (2026-12-26); touch driver binds; remaining hardware tests in [`../markw-kupfer/`](../markw-kupfer/) |
 
-`markw` uses the `msm8953-mainline` Linux 7.1.3 kernel configuration and the
-PMI8950 torch/flash patches from the markw bring-up workspace.
-Vendor GPU zap firmware (`a506_zap.mdt`/`a506_zap.b02`) is not redistributed in
-this repository; put the phone's own files in the firmware package/image when
-preparing a production build.
+`markw` uses the `msm8953-mainline` Linux 7.1.3 kernel configuration with
+PMI8950 torch/flash, `mdss,r63350` panel, FT5336 touchscreen and LED-label
+patches. It boots a plain Android boot image directly from the stock
+bootloader (no `lk2nd`/qhypstub). Vendor GPU zap firmware
+(`a506_zap.mdt`, `.b00`, `.b01`, `.b02`) is not redistributed in this
+repository; copy the phone's own files from the stock `cust`/vendor partition
+when preparing a production image (`../markw-kupfer/docs/TESTING.md`).
 
 ## Layout
 
@@ -98,8 +100,8 @@ AfterpartyOS's `_mode=cross` kernel/device packages.
 
 - `aboot.img` — Android boot image extracted from the Kupfer boot partition image;
   this is the file flashed to `boot` on Android-v0 devices like lavender
-- `aboot.bin` — when present (lk2nd devices such as `markw`), complete
-  lk2nd+qhypstub+Android boot image from the boot filesystem
+- `aboot.bin` — when present (lk2nd devices; `markw` no longer uses lk2nd),
+  complete lk2nd+qhypstub+Android boot image from the boot filesystem
 - `boot-partition.img` — full Kupfer boot partition image
 - `root.img.zst` — compressed root filesystem image
 - `userdata.rawsparse.img.zst` or `userdata.rawsparse.img.zst.part-XX` — RAW-only

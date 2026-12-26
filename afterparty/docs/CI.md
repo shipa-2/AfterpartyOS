@@ -46,10 +46,13 @@ docker run --rm   -v "$PWD/afterparty:/afterparty:rw" -w /afterparty   -e HOME=/
   `sha256sums_<arch>` from `curl -fsSL <url> | sha256sum`. Note this package is
   only Kupfer's foreign-chroot infrastructure; target packages are
   cross-compiled (`_mode=cross`) in the native x86_64 build chroot.
-- **`markw` hardware issues** — `firmware-msm8953-xiaomi-markw` is a placeholder;
-  add the phone's own `a506_zap.mdt` / `a506_zap.b02` to the firmware package or
-  rootfs before testing GPU acceleration. Deviceinfo partition/module entries
-  may need adjustment from on-device logs; update `PLAN.md` with evidence.
+- **`markw` hardware/firmware** — `firmware-msm8953-xiaomi-markw` is a
+  placeholder; copy the phone's own `a506_zap.mdt`, `.b00`, `.b01`, `.b02` from
+  the stock `cust`/vendor partition into
+  `/lib/firmware/qcom/msm8953/xiaomi/markw/` before testing GPU acceleration.
+  markw boots a plain `aboot.img` directly (no lk2nd/aboot.bin). See
+  `markw-kupfer/docs/TESTING.md` and record new hardware evidence in
+  `markw-kupfer/PLAN.md`.
 - **Release upload size** — `ci-build.sh` splits compressed sparse userdata at
   1900 MB (`userdata.rawsparse.img.zst.part-00`, `part-01`, ...). Concatenate
   with `cat ...part-* > userdata.rawsparse.img.zst` before `zstd -d`.

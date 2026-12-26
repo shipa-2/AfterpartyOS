@@ -1,0 +1,10 @@
+diff --git a/arch/arm64/boot/dts/qcom/msm8953-xiaomi-markw.dts b/arch/arm64/boot/dts/qcom/msm8953-xiaomi-markw.dts
+@@ -275,7 +275,7 @@
+ };
+ 
+ &panel {
+-	compatible = "xiaomi,markw-panel";
++	compatible = "mdss,r63350";
+ };
+ 
+ &pm8953_l2 {

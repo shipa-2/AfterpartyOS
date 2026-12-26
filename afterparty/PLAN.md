@@ -16,7 +16,7 @@ with Xiaomi Redmi Note 7 (`lavender`, SDM660) and Xiaomi Redmi 4 Prime
 | CP3 — Profiles/config for lavender variants + markw | done |
 | CP4 — No-sudo self-hosted CI workflow + artifact export | workflow + scripts added; builder image builds locally with Docker legacy builder; first runner build pending |
 | CP5 — Lavender image built from AfterpartyOS tree in CI | pending CI run |
-| CP6 — Markw image built from AfterpartyOS tree in CI | local host KBS image built 2026-12-26 (full.img + complete lk2nd/qhypstub aboot.bin); CI run + hardware validation pending |
+| CP6 — Markw image built from AfterpartyOS tree in CI | local host image built and hardware-booted 2026-12-26 (plain boot image, no lk2nd); repo now includes panel/touch/torch-label patches and `deviceinfo_lk2nd` removed; CI run + rebuild verification pending |
 | CP7 — Modem/GPS and remaining lavender hardware checkpoints | tracked in [`../lavender-kupfer/PLAN.md`](../lavender-kupfer/PLAN.md) |
 
 ## Verified locally (2026-12-26 host x86_64)
@@ -34,11 +34,14 @@ with Xiaomi Redmi Note 7 (`lavender`, SDM660) and Xiaomi Redmi 4 Prime
 - `cross/qemu-user-static-bin` updated to Debian `10.0.13+ds-0+deb13u1`
   because the old pool file was removed (infrastructure for KBS foreign-chroot
   plumbing; target packages are cross-compiled, not emulated).
-- Local markw image build verified on host x86_64: `msm8953-xiaomi-markw-plasma-mobile-full.img`
-  (8,464,105,472 bytes) with boot filesystem containing `lk2nd.img`,
-  `qhypstub.bin` and `aboot.bin` (41,748,480 bytes). `device-msm8953-xiaomi-markw`
-  pkgrel 2 adds `boot-qhypstub-git` dependency; `ci-build.sh` exports `aboot.bin`
-  when present. Hardware boot/touch/flashlight validation still pending.
+- Local markw image build verified on host x86_64:
+  `msm8953-xiaomi-markw-plasma-mobile-full.img` (8,464,105,472 bytes).
+- Markw hardware bring-up (2026-12-26/27): plain `aboot.img` booted from stock
+  bootloader to Plasma Mobile lockscreen; display `mdss,r63350`, Adreno GPU
+  with phone's own `a506_zap.*` copied from stock `cust`, RNDIS SSH
+  (`172.16.42.1`), and EDT FT5336 touch (`edt_ft5x06`) verified/bound; torch
+  sysfs toggle works (`white:torch` before patch `0005` renames to DT label
+  `white:flash`). `lk2nd`/qhypstub removed from markw device package.
 
 ## Implemented in this tree
 
@@ -52,10 +55,11 @@ with Xiaomi Redmi Note 7 (`lavender`, SDM660) and Xiaomi Redmi 4 Prime
   - local lavender packages/patches already used by `../lavender-kupfer/`
   - `main/afterparty-release`
   - `linux/msm8953` updated to `msm8953-mainline` `v7.1.3-r0` with the
-    markw kernel config, PMI8950 torch/flash LED patches and
-    `CONFIG_LEDS_QCOM_PMI8950_TORCH=m` (the captured `/proc/config.gz` snapshot
-    predates the in-tree driver option, so it is appended via `extra_config`)
-  - `device/device-msm8953-xiaomi-markw` and placeholder
+    markw kernel config, PMI8950 torch/flash LED driver/DTS patches,
+    `mdss,r63350` panel patch, FT5336 touch patch, LED DT-label patch and
+    `CONFIG_LEDS_QCOM_PMI8950_TORCH=m` (appended via `extra_config`)
+  - `device/device-msm8953-xiaomi-markw` (plain boot, no lk2nd, adds
+    `panel_mdss_r63350` early module) and placeholder
     `firmware/msm8953-xiaomi-markw`
 - `scripts/ci-build.sh`: builds inside Docker/Podman with no host sudo, exports
   boot image (`aboot.img`), RAW-only sparse userdata (zstd, split <2 GB),
@@ -69,7 +73,8 @@ with Xiaomi Redmi Note 7 (`lavender`, SDM660) and Xiaomi Redmi 4 Prime
   builds cleanly with only `docker`/`podman` access and no `sudo`.
 - [ ] Validate lavender image from the AfterpartyOS tree on hardware (same
   flashing safety rules as `../lavender-kupfer/`).
-- [ ] Validate markw image on the Redmi 4 Prime: boot, display/touch, firmware
-  paths (`a506_zap.*` vendor blobs), flashlight, Wi-Fi/modem; fix deviceinfo
-  partition/module lists from on-device logs.
+- [ ] Rebuild markw image with committed patches `0002`–`0005` and validate
+  out-of-the-box boot, touch gesture, `white:flash` LED/Plasma torch tile, then
+  Wi-Fi/Bluetooth/audio/modem/GPS/cameras/charging/suspend. GPU zap blobs must
+  still be copied from stock `cust` into the production image (not committed).
 - [ ] Lavender modem/GPS checkpoint still open; see `../lavender-kupfer/PLAN.md`.

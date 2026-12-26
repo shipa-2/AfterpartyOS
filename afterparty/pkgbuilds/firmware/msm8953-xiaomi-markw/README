@@ -1,5 +1,14 @@
 AfterpartyOS firmware placeholder for Xiaomi Redmi 4 Prime (markw).
 
-The GPU zap shader (a506_zap.mdt / a506_zap.b02) is device-specific vendor
-firmware and is NOT redistributed here. Copy it from the phone's own Android
-firmware partitions when preparing a production image.
+The GPU zap shader files (a506_zap.mdt, a506_zap.b00, a506_zap.b01,
+a506_zap.b02) are device-specific vendor firmware and are NOT redistributed
+here. Copy them from the phone's own stock vendor/cust partition when
+preparing a production image, for example (on the phone):
+
+  mkdir -p /lib/firmware/qcom/msm8953/xiaomi/markw
+  mount -o ro /dev/disk/by-partlabel/cust /mnt
+  cp /mnt/firmware/a506_zap.* /lib/firmware/qcom/msm8953/xiaomi/markw/
+  sync
+
+Without these files the display still works but the Adreno 506 GPU fails
+to initialize (software rendering fallback).

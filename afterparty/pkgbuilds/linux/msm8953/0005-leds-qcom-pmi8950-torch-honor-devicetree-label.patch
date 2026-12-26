@@ -1,0 +1,20 @@
+diff --git a/drivers/leds/leds-qcom-pmi8950-torch.c b/drivers/leds/leds-qcom-pmi8950-torch.c
+@@ -589,6 +589,7 @@
+ 	struct device *dev = &pdev->dev;
+ 	struct led_classdev *cdev;
+ 	struct pmi8950_torch *torch;
++	const char *label;
+ 	unsigned int value;
+ 	int ret;
+ 	int i;
+@@ -682,7 +683,9 @@
+ 	torch->mc_cdev.num_colors = PMI8950_TORCH_CHANNELS;
+ 	torch->mc_cdev.subled_info = torch->subled;
+ 	cdev = &torch->mc_cdev.led_cdev;
+-	cdev->name = "white:torch";
++	if (device_property_read_string(dev, "label", &label))
++		label = "white:torch";
++	cdev->name = label;
+ 	cdev->brightness = LED_OFF;
+ 	cdev->max_brightness = PMI8950_TORCH_MAX_BRIGHTNESS;
+ 	cdev->color = LED_COLOR_ID_WHITE;
