@@ -119,8 +119,11 @@ Pending visual confirmation in Plasma Camera (human check):
       exposure/AGC behavior (capture currently works with defaults).
 - [ ] **Depth camera:** optionally enable S5K5E8 in DTS (CCI0 `0x18`,
       CSIPHY0, MCLK0/gpio32, reset gpio48) and test.
-- [ ] **Modem:** investigate `mba.mbn` missing / `dog_hb` task starvation in
-      remoteproc logs; validate ModemManager, calls/data.
+- [ ] **Modem:** DMS stays `offline` (`DeviceNotReady` on `--dms-set-operating-mode=online`,
+      band capabilities `none`) even with QRTR services, SIM/IMEI, USIM provisioning and IPA
+      loaded. See `docs/HARDWARE.md` / diagnostics below.
+- [ ] Re-test modem after stock EFS/PDC persistence question is resolved; current live unit
+      was restored to its pre-test EFS backup and read-only rmtfs / blacklisted IPA state.
 - [ ] **Wi-Fi (WCN3990/ath10k):** investigate crashes/log spam and test scan /
       association.
 - [ ] **Sensor registry:** `qcom_sns_reg` missing `qcom/sensors/sns.reg`;
@@ -130,6 +133,35 @@ Pending visual confirmation in Plasma Camera (human check):
 - [ ] **Audio/charging/telephony:** validate end-to-end on hardware (UCM and
       services are packaged; voice-call routing still needs confirmation).
 - [ ] Test BOE and Tianma panel DTBs/variants on real hardware if available.
+
+
+## Modem diagnostics (2026-12-27)
+
+- Baseline: `qmicli --dms-get-operating-mode` reports `offline`, `--dms-get-band-capabilities`
+  reports `Bands: none / LTE bands: none`, and `--dms-set-operating-mode=online` fails with
+  QMI error 52 `DeviceNotReady`. SIM is in physical slot 2 (USIM ready after slot provisioning);
+  `mmcli` sees IMEI `860941046842765`, QRTR and IPA (when manually loaded) are up.
+- PDC baseline had 0 platform configs and 25 software configs with `Megafon_RU_Commercial`
+  pending. The stock `modem_pr/mcfg/configs/mcfg_hw/oem_hw.txt` is an empty 0-byte file, so the
+  modem fetched only software configs from `tqftpserv`.
+- Temporarily replacing the target `modem_pr` with a writable copy, populating `oem_hw.txt` with
+  the three SDM660 `mcfg_hw` entries, and changing `mbn_hw.dig`/`mbn_sw.dig` forced a full MCFG
+  sync. The modem requested all three hardware MCFG files and PDC then listed
+  `cmcc_subsidized-SDM660`, `SS-LA-SDM660` and `SR_DSDS-LA-7+7_mode-SDM660` plus software configs.
+- `--pdc-load-config` with `ROW_Commercial` succeeds (qmicli 1.38.0 segfaults on the mmap
+  `g_free` bug; workaround `LD_PRELOAD` no-op `g_free`). `--pdc-activate-config` for platform
+  or software reports success and resets the modem, but platform configs do not persist/list
+  after the reset (software returns to existing Megafon state); `rmtfs` logs a 2 MiB write to
+  `modem_fs1` during activation.
+- Adding the `fsg_oem_1/2 -> fsg` entries to `rmtfs` and running it read-write did not resolve
+  `DeviceNotReady`; `fsc` is all-zero and `modemst1/2`/`fsg` are non-empty stock EFS images.
+  Test state was reverted to the original EFS backup (`fsg fb93eb81…`, `modemst1 223e5a77…`,
+  `modemst2 d9f25678…`, `fsc 9f1dcbc3…`), original read-only `rmtfs -r -P -s`, original
+  `msm-firmware-loader.sh`, blacklisted ipa/rmnet, and disabled test services.
+- Compare against Cheip OS lavender port (verified LTE registration on same SoC/base kernel):
+  missing differences include newer `msm-firmware-loader` 1.10 (`/run/msm-firmware-loader`),
+  newer `tqftpserv` path handling, and kernel patches `0010/0012/0013/0014`; next step is to
+  test the stock platform MCFG persistence/firmware route before changing EFS again.
 
 ## Build/flash workflow recap
 
