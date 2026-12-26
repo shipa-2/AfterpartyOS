@@ -67,6 +67,16 @@ sudo python3 scripts/uart_cmd.py /dev/ttyUSB0 'dmesg | tail' 3
 The login helper exits the shell after each command so the next invocation
 gets a fresh login prompt.
 
+If several login failures occur, `pam_faillock` temporarily locks the account
+and even the correct password (`1`) is rejected by getty, ssh password auth and
+sudo. Clear the lock without root with:
+
+```sh
+truncate -s 0 /run/faillock/shipa
+```
+
+Or wait for the lock timeout / reboot. SSH key auth is unaffected by faillock.
+
 ## Camera tests
 
 Run on the phone over UART or a local shell:

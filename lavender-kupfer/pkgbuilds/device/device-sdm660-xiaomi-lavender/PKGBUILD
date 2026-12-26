@@ -8,7 +8,7 @@ pkgname=(
     device-sdm660-xiaomi-lavender-tianma
 )
 pkgver=0.1
-pkgrel=3
+pkgrel=4
 _arches=specific
 arch=(aarch64)
 license=(MIT)
@@ -21,6 +21,13 @@ source=(
     rootston.ini
     s5kgm1.yaml
     ov13855.yaml
+    78-lavender-modem.rules
+    lavender-modem-watch
+    lavender-modem-setup
+    lavender-modem-setup.service
+    lavender-modem-watch.service
+    lavender-location
+    xiaomi-lavender.lst
 )
 sha256sums=(
     180e92ab14acb64bfc918e4fc20003854eedc0951d20adaaf4bb3dd44cd26246
@@ -29,12 +36,22 @@ sha256sums=(
     85bb92a2dbbca89aaa3e78fd4e73931100d12bd534559c3131d534954940a263
     6d753f464863649392a77422eeaf60861143bad02da520d43ba2421e55adbf52
     1ca2d142713577b5b55e7294dc78b082dec74f4a1a66178420928c94cf7be128
+    e0dc9cdfc6a33d6b90d466fef2dc18d244ab9d907a91794b5fb787b722b177fc
+    f0501af93df23b42a7c579421acbd5f1102a6c39e3be7cf1cc36770dcb244caa
+    9cf6fc9d1206bf33b8174ee750e93b1ceaa1ed35b97475be1e86d21a59c53e42
+    147d278e980dba499b38edf7b707dac3d5826d8447fa7500eb2727fad5341af3
+    5a5a9cd1a3131dab282a3db5d149f68b04587ff52dcac769e2f2c30f040a2b74
+    3e2455c721ab4ca3d1f10836a4b31feed1fff29f0acdbd077e8afd04419598c4
+    f6d08fda3b3250c10ef90dde24f181a3c60df380c335cce15821f8e3702166c8
 )
 
 package_device-sdm660-xiaomi-lavender-common() {
     depends=(
         device-sdm660-common
         firmware-sdm660-xiaomi-lavender
+        networkmanager
+        mobile-broadband-provider-info
+        python
     )
     install -Dm644 "$srcdir"/xiaomi-lavender.conf "$pkgdir"/etc/kupfer/mkinitcpio.conf.d/xiaomi-lavender.conf
     install -Dm644 "$srcdir"/machine-info "$pkgdir"/etc/machine-info
@@ -43,6 +60,13 @@ package_device-sdm660-xiaomi-lavender-common() {
     install -Dm644 "$srcdir"/s5kgm1.yaml "$pkgdir"/usr/share/libcamera/ipa/softisp/s5kgm1.yaml
     install -Dm644 "$srcdir"/ov13855.yaml "$pkgdir"/usr/share/libcamera/ipa/simple/ov13855.yaml
     install -Dm644 "$srcdir"/ov13855.yaml "$pkgdir"/usr/share/libcamera/ipa/softisp/ov13855.yaml
+    install -Dm644 "$srcdir"/78-lavender-modem.rules "$pkgdir"/usr/lib/udev/rules.d/78-lavender-modem.rules
+    install -Dm755 "$srcdir"/lavender-modem-watch "$pkgdir"/usr/libexec/lavender-modem-watch
+    install -Dm755 "$srcdir"/lavender-modem-setup "$pkgdir"/usr/libexec/lavender-modem-setup
+    install -Dm755 "$srcdir"/lavender-location "$pkgdir"/usr/bin/lavender-location
+    install -Dm644 "$srcdir"/lavender-modem-setup.service "$pkgdir"/usr/lib/systemd/system/lavender-modem-setup.service
+    install -Dm644 "$srcdir"/lavender-modem-watch.service "$pkgdir"/usr/lib/systemd/system/lavender-modem-watch.service
+    install -Dm644 "$srcdir"/xiaomi-lavender.lst "$pkgdir"/etc/kupfer/systemd/xiaomi-lavender.lst
 }
 
 package_device() {
@@ -52,7 +76,7 @@ package_device() {
     cat >>"$srcdir"/deviceinfo_ <<EOF
 
 deviceinfo_partitions_data="/dev/disk/by-partlabel/userdata"
-deviceinfo_partitions_microsd="/dev/mmcblk1"
+deviceinfo_partitions_microsd="/dev/mmcblk0"
 deviceinfo_kernel_cmdline="msm.prefer_mdp5=false console=ttyMSM0,115200n8"
 EOF
 

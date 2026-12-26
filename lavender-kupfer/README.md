@@ -1,5 +1,10 @@
 # Project overview
 
+> **Build note:** The AfterpartyOS distro build stack derived from Kupfer now
+> lives in [`../afterparty/`](../afterparty/). Use
+> `./afterparty/scripts/ci-build.sh lavender` for CI-style image builds; this
+> directory remains the hardware bring-up log, patches and port docs.
+
 This directory contains the Kupfer (Arch Linux for mobile) port for the
 **Xiaomi Redmi Note 7 (`lavender`, Qualcomm SDM660)** as a self-contained
 workspace inside the `AfterpartyOS` hub repository.

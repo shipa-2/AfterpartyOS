@@ -3,7 +3,7 @@ _nodeps=true
 pkgname=device-sdm660-common
 pkgdesc="Common package for Qualcomm SDM660 devices"
 pkgver=0.1
-pkgrel=5
+pkgrel=6
 _arches=specific
 arch=(aarch64)
 license=(MIT)
@@ -22,6 +22,7 @@ depends=(
     qrtr-git
     rmtfs-git
     tqftpserv-git
+    qcom-diag
     boot-android-common
     meta-modem-qcom
     q6voiced
@@ -43,7 +44,7 @@ source=(
 )
 sha256sums=(
     d127e846458937d762606134a99110cab8a0400d8ab1a7201712ea037862e726
-    54bb501681c29bbe59383adc2ce7c01fe59fc2e10e1aca3433cd4c8b8e9814a2
+    9d300ad71a65db13517b4ade9c59381e31462f6bbb5bb95c64efd77e11804c02
     5fe3bafa0c952816e6bd4e5e0d59df4492ef46382b4cf77ae9d5230efe0a2520
     8b9dd32c65dfe055daf42049e16ff442e4a5314c12d2ec0b684e9958b09aca87
     21b8395e7729c785c0446be5d88e52873b0fa46812111b91bcd5c3af7dde24da

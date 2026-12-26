@@ -89,6 +89,10 @@ changing a package, bump `pkgrel`, update any affected `sha256sums`, and run
   access to CMA heaps to work around fragmentation.
 - Avoid `fastboot reboot` on this bootloader; power-cycle the phone or retry if
   it stays in fastboot. See `docs/FLASHING.md`.
+- Repeated failed logins trip `pam_faillock` and temporarily lock `shipa` (even
+  with the correct password). If login/sudo returns authentication failures,
+  run `truncate -s 0 /run/faillock/shipa` as `shipa` (the file is user-owned),
+  wait for the lock timeout or reboot; avoid retrying the password in a loop.
 - Hardware-only steps need human confirmation (touch, display orientation,
   preview smoothness, camera angle). Ask the user or document the remaining
   manual check instead of guessing.
