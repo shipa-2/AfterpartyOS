@@ -36,7 +36,8 @@ Future directories follow the same naming pattern, for example
 | Directory | Device | SoC | Distribution | Status | Docs |
 | --- | --- | --- | --- | --- | --- |
 | [`lavender-kupfer/`](lavender-kupfer/) | Xiaomi Redmi Note 7 (`lavender`) | SDM660 | Kupfer / Plasma Mobile (port workspace, builds through `afterparty/` now) | Boots with GPU, touch, UART, RAW sparse flashing, rear/front camera capture and rear flashlight LED (`white:flash`); latest camera/flashlight fixes flashed | [README](lavender-kupfer/README.md), [PLAN](lavender-kupfer/PLAN.md), [general docs](lavender-kupfer/docs/README.md), [fixes](lavender-kupfer/fixes/README.md), [hardware](lavender-kupfer/docs/HARDWARE.md) |
-| `markw-nura/` (sibling workspace, imported as `afterparty/` target `markw`) | Xiaomi Redmi 4 Prime (`markw`) | MSM8953 | Nura/postmarketOS bring-up source -> AfterpartyOS | Kernel 7.1.3 config + PMI8950 torch patches imported into `afterparty/pkgbuilds`; hardware validation pending | `afterparty/README.md`, `afterparty/PLAN.md` |
+| [`markw-kupfer/`](markw-kupfer/) | Xiaomi Redmi 4 Prime (`markw`) | MSM8953 | AfterpartyOS / Kupfer / Plasma Mobile | Kernel 7.1.3 + PMI8950 torch patches cross-built; device/firmware packages built; hardware validation pending (no UART RX/TX; fastboot/USB only) | [README](markw-kupfer/README.md), [PLAN](markw-kupfer/PLAN.md), [hardware](markw-kupfer/docs/HARDWARE.md), [flashlight fix](markw-kupfer/fixes/flashlight-pmi8950/README.md) |
+| `markw-nura/` (sibling workspace, source of imported kernel config/torch patches) | Xiaomi Redmi 4 Prime (`markw`) | MSM8953 | Nura/postmarketOS bring-up source | Used to import MSM8953 7.1.3 config and PMI8950 torch patches | `markw-kupfer/README.md` |
 
 ### AfterpartyOS quick start
 
