@@ -1,0 +1,62 @@
+# Local Kupfer patch: use the sensor's 2x2 binned mode for the viewfinder on
+# devices with a software ISP (e.g. SDM660 / Redmi Note 7), while still
+# capturing photos at the full sensor resolution.
+_mode=host
+_crossdirect=false
+pkgname=plasma-camera
+pkgdesc="Camera application for Plasma Mobile"
+pkgver=27.03.70
+pkgrel=1
+_arches=all
+arch=(
+    x86_64
+    armv7h
+    aarch64
+)
+license=(GPL-3.0-or-later)
+url="https://apps.kde.org/plasma.camera/"
+depends=(
+    exiv2
+    kconfig
+    kcoreaddons
+    ki18n
+    kirigami
+    kirigami-addons
+    libcamera
+    qt6-base
+    qt6-declarative
+    qt6-multimedia
+    qt6-sensors
+)
+makedepends=(
+    cmake
+    extra-cmake-modules
+)
+_commit=ae9690c5170c6118208dba5636b831755f49f0b2
+source=(
+    "git+https://invent.kde.org/plasma-mobile/plasma-camera.git#commit=$_commit"
+    0001-plasmacamera-use-binned-preview-and-full-res-stills.patch
+)
+sha256sums=(
+    SKIP
+    9b47616fb82804e076ac33ac6a417b6c332f65e2edbb63313c54313f263d3075
+)
+
+prepare() {
+    cd "$pkgname"
+    patch -Np1 -i "$srcdir/0001-plasmacamera-use-binned-preview-and-full-res-stills.patch"
+}
+
+build() {
+    cmake -B build -S "$pkgname" \
+        -DCMAKE_BUILD_TYPE=None \
+        -DCMAKE_INSTALL_PREFIX=/usr \
+        -DCMAKE_INSTALL_LIBEXECDIR=lib \
+        -DCMAKE_INSTALL_LIBDIR=lib \
+        -DKDE_INSTALL_USE_QT_SYS_PATHS=ON
+    cmake --build build
+}
+
+package() {
+    DESTDIR="$pkgdir" cmake --install build
+}

@@ -1,0 +1,55 @@
+[wrapper]
+type = "none"
+
+[build]
+ccache = true
+clean_mode = true
+crosscompile = true
+crossdirect = true
+threads = 12
+
+[pkgbuilds]
+git_repo = "https://gitlab.com/kupfer/packages/pkgbuilds.git"
+git_branch = "dev"
+
+[pacman]
+parallel_downloads = 50
+check_space = false
+repo_branch = "dev"
+
+[paths]
+cache_dir = ".cache"
+chroots = "%cache_dir%/chroots"
+pacman = "%cache_dir%/pacman"
+packages = "%cache_dir%/packages"
+pkgbuilds = "pkgbuilds"
+jumpdrive = "%cache_dir%/jumpdrive"
+images = "%cache_dir%/images"
+ccache = "%cache_dir%/ccache"
+rust = "%cache_dir%/rust"
+
+[profiles]
+current = "sdm660-xiaomi-lavender-shenchao"
+
+[profiles.default]
+parent = ""
+device = "sdm660-xiaomi-lavender-shenchao"
+flavour = "plasma-mobile"
+pkgs_include = []
+pkgs_exclude = []
+hostname = "kupfer"
+username = "shipa"
+password = "1"
+size_extra_mb = "3072"
+
+[profiles.sdm660-xiaomi-lavender-boe]
+parent = "default"
+device = "sdm660-xiaomi-lavender-boe"
+
+[profiles.sdm660-xiaomi-lavender-shenchao]
+parent = "default"
+device = "sdm660-xiaomi-lavender-shenchao"
+
+[profiles.sdm660-xiaomi-lavender-tianma]
+parent = "default"
+device = "sdm660-xiaomi-lavender-tianma"

@@ -1,0 +1,74 @@
+# Maintainer: Comrade Freeman <mister.siroejkin@yandex.com>
+# Contributor: Danct12 <danct12@disroot.org>
+# Contributor: Bernhard Landauer <bernhard@manjaro.org>
+# Contributor: dodgejcr@gmail.com
+# Contributor: Bhushan Shah <bhush94 at gmail dot com>
+# Contributor: Devin Lin <devin@kde.org>
+_mode=host
+_crossdirect=false
+pkgname=spacebar
+pkgdesc="SMS and messaging application for Mobile Devices running Plasma"
+pkgver=6.7.3.r0.g3d0fd69
+pkgrel=1
+_arches=all
+arch=(
+    x86_64
+    armv7h
+    aarch64
+)
+license=(GPL-3.0-or-later)
+depends=(
+    c-ares
+    futuresql-qt6
+    kconfig
+    kcoreaddons
+    kcontacts
+    kdbusaddons
+    ki18n
+    kio
+    kirigami
+    kirigami-addons
+    knotifications
+    kpeople
+    kwindowsystem
+    libphonenumber
+    modemmanager-qt
+    qcoro-qt6
+    qt6-declarative
+)
+makedepends=(
+    cmake
+    extra-cmake-modules
+)
+_commit=3d0fd69db9ade1486dfefce50e21b390403048c7
+source=(
+    "git+https://invent.kde.org/plasma-mobile/spacebar.git#commit=$_commit"
+)
+sha256sums=(
+    SKIP
+)
+
+pkgver() {
+    cd "$pkgname"
+    git describe --long --abbrev=7 --tags "$_commit" | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
+}
+
+prepare() {
+    mkdir -p build
+}
+
+build() {
+    cd build
+    cmake ../spacebar \
+        -DCMAKE_INSTALL_PREFIX=/usr \
+        -DBUILD_TESTING=OFF \
+        -DKDE_INSTALL_LIBDIR=lib \
+        -DKDE_INSTALL_USE_QT_SYS_PATHS=ON \
+        -DCMAKE_BUILD_TYPE=Release
+    make
+}
+
+package() {
+    cd build
+    make DESTDIR="$pkgdir/" install
+}

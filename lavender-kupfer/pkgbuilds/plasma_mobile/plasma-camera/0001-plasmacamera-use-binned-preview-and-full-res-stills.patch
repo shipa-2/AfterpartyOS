@@ -1,0 +1,166 @@
+diff --git a/src/plasmacamera/worker.cpp b/src/plasmacamera/worker.cpp
+index db11662..75b9798 100644
+--- a/src/plasmacamera/worker.cpp
++++ b/src/plasmacamera/worker.cpp
+@@ -87,6 +87,16 @@ void Worker::unsetCamera()
+ void Worker::capture()
+ {
+     m_stillCaptureFrames.clear();
++
++    if (m_state != State::Running || !m_camera) {
++        return;
++    }
++
++    // Preview uses a reduced sensor mode for a usable frame rate. Switch to
++    // the full sensor resolution while taking the still image, then return to
++    // the preview configuration after the capture frames have been emitted.
++    stopViewFinder();
++    startViewFinder(true);
+     setMode(CaptureMode::StillImage);
+ }
+ 
+@@ -193,7 +203,9 @@ void Worker::requestComplete(libcamera::Request *request)
+ void Worker::processRequestDataAndEmit()
+ {
+     // Populates m_image
+-    processRequestData();
++    if (!processRequestData()) {
++        return;
++    }
+ 
+     // Implement photo capture
+     if (m_mode == CaptureMode::StillImage) {
+@@ -210,6 +222,7 @@ void Worker::processRequestDataAndEmit()
+         if (m_stillCaptureFrames.length() == 5) {
+             setMode(CaptureMode::ViewFinder);
+             Q_EMIT stillCaptureFrames(m_stillCaptureFrames);
++            QMetaObject::invokeMethod(this, "restartPreview", Qt::QueuedConnection);
+         }
+     }
+ 
+@@ -217,14 +230,14 @@ void Worker::processRequestDataAndEmit()
+     Q_EMIT viewFinderFrame(std::move(m_image));
+ }
+ 
+-void Worker::processRequestData()
++bool Worker::processRequestData()
+ {
+     libcamera::Request *request;
+     {
+         // Obtain a finished request from the queue
+         const QMutexLocker lock(&m_doneMutex);
+         if (m_doneQueue.isEmpty()) {
+-            return;
++            return false;
+         }
+         request = m_doneQueue.dequeue();
+     }
+@@ -233,7 +246,7 @@ void Worker::processRequestData()
+         // Return request to the free queue for new requests
+         const QMutexLocker lock(&m_freeMutex);
+         m_freeQueue.enqueue(request);
+-        return;
++        return false;
+     }
+ 
+     libcamera::FrameBuffer *buffer = request->buffers().at(m_stream);
+@@ -253,9 +266,22 @@ void Worker::processRequestData()
+         const QMutexLocker lock(&m_freeMutex);
+         m_freeQueue.enqueue(request);
+     }
++
++    return true;
+ }
+ 
+-void Worker::startViewFinder()
++void Worker::restartPreview()
++{
++    if (m_state != State::Running || !m_camera) {
++        return;
++    }
++
++    stopViewFinder();
++    startViewFinder(false);
++    setMode(CaptureMode::ViewFinder);
++}
++
++void Worker::startViewFinder(bool fullResolution)
+ {
+     if (!m_camera) {
+         return;
+@@ -272,7 +298,7 @@ void Worker::startViewFinder()
+      */
+     m_config = m_camera->generateConfiguration({libcamera::StreamRole::Viewfinder});
+ 
+-    configure();
++    configure(fullResolution);
+ 
+     // Connect signal for when a frame request is complete
+     m_camera->requestCompleted.connect(this, &Worker::requestComplete);
+@@ -439,7 +465,7 @@ void Worker::setMode(CaptureMode mode)
+     }
+ }
+ 
+-void Worker::configure()
++void Worker::configure(bool fullResolution)
+ {
+     if (!m_config || !m_camera) {
+         return;
+@@ -469,6 +495,20 @@ void Worker::configure()
+     // TODO: allow user to override config
+     //  - https://git.libcamera.org/libcamera/libcamera.git/tree/src/apps/qcam/main_window.cpp#n399
+ 
++    /*
++     * The software ISP has to debayer every frame on the GPU, which is too
++     * slow at full sensor resolution (12-13 MP on the Redmi Note 7). Ask for
++     * half of the default size for the viewfinder: libcamera then selects the
++     * sensor's 2x2 binned mode (about 3 MP), giving a four times lower pixel
++     * count and a much smoother preview. Still capture temporarily switches
++     * back to the full-resolution configuration.
++     */
++    if (!fullResolution && (streamConfig.size.width > 1920 || streamConfig.size.height > 1080)) {
++        streamConfig.size = libcamera::Size(streamConfig.size.width / 2,
++                                            streamConfig.size.height / 2);
++        qDebug() << "Reduced preview configuration is: " << streamConfig.toString();
++    }
++
+     qDebug() << "Viewfinder configuration is: " << streamConfig.toString();
+ 
+     // Validate config
+diff --git a/src/plasmacamera/worker.h b/src/plasmacamera/worker.h
+index f2e92c7..a788ae5 100644
+--- a/src/plasmacamera/worker.h
++++ b/src/plasmacamera/worker.h
+@@ -79,6 +79,7 @@ private Q_SLOTS:
+     // Photo capture
+     void requestNextFrame(); // triggered by timer, queues a frame request to libcamera
+     void processRequestDataAndEmit(); // triggered when libcamera processes the current data into a QImage and emits
++    void restartPreview();
+ 
+ private:
+ 	enum class State
+@@ -98,13 +99,13 @@ private:
+         Video,
+     };
+ 
+-    void startViewFinder();
++    void startViewFinder(bool fullResolution = false);
+     void stopViewFinder();
+ 
+     void setState(State state);
+     void setMode(CaptureMode mode);
+ 
+-    void configure();
++    void configure(bool fullResolution = false);
+ 
+     static const QList<libcamera::PixelFormat> &getNativeFormats();
+     int setFormat(const QSize &size, const libcamera::PixelFormat &format, const libcamera::ColorSpace &colorSpace, unsigned int stride);
+@@ -120,7 +121,7 @@ private:
+     int createRequests();
+ 
+     void requestComplete(libcamera::Request *request);
+-    void processRequestData(); // convert buffers to QImage stored at m_image
++    bool processRequestData(); // convert buffers to QImage stored at m_image
+ 
+     bool m_error = false;
+     QString m_errorString;

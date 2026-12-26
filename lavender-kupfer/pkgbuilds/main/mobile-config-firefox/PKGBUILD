@@ -1,0 +1,32 @@
+_mode=host
+pkgname=mobile-config-firefox
+pkgdesc="Firefox tweaks for mobile and privacy"
+pkgver=5.4.1.r0.ga07a58f
+pkgrel=1
+_arches=specific
+arch=(
+    any
+)
+license=(GPL-3.0-or-later)
+url=https://gitlab.postmarketos.org/postmarketOS/mobile-config-firefox
+provides=(firefox-mobile-config)
+conflicts=(firefox-mobile-config)
+replaces=(firefox-mobile-config)
+_commit=a07a58fe210652d45f9c8fe8d2a514d55f48ac9d
+source=(
+    "git+https://gitlab.postmarketos.org/postmarketOS/mobile-config-firefox.git#commit=$_commit"
+)
+sha256sums=(
+    4db4475e0264772fa0d0026942da4bee628cdbb7d465bb82c6c52d9d3aa90cec
+)
+
+pkgver() {
+    cd $pkgname
+    git describe --long --tags --abbrev=7 "$_commit" | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
+}
+
+
+package() {
+    cd $pkgname
+    make DESTDIR="$pkgdir" install
+}

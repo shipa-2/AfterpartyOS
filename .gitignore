@@ -1,0 +1,34 @@
+# Build caches and local tool checkouts (never commit)
+.cache/
+**/.cache/
+**/kupferbootstrap/
+**/node_modules/
+**/build/
+**/dist/
+
+# Package build workspaces and downloaded sources
+**/pkgbuilds/**/src/
+**/pkgbuilds/**/pkg/
+**/pkgbuilds/**/*.pkg.tar*
+**/pkgbuilds/**/prebuilts*
+**/pkgbuilds/**/.SRCINFO
+**/pkgbuilds/**/.srcinfo_initialised.json
+**/pkgbuilds/**/.srcinfo_meta.json
+**/pkgbuilds/**/repos.local.yml
+**/pkgbuilds/**/*.tar.gz
+**/pkgbuilds/**/*.tar.xz
+**/pkgbuilds/**/*.tar.zst
+**/pkgbuilds/**/*.tar.bz2
+**/pkgbuilds/**/*.zip
+
+# Generated images and sparse files
+**/*.img
+**/*.img.sparse
+**/*.rawsparse.img
+**/*.sparse.img
+
+# Local runtime files
+*.log
+__pycache__/
+*.pyc
+.DS_Store

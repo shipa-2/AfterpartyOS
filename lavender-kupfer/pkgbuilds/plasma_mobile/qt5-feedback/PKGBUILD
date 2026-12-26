@@ -1,0 +1,36 @@
+_mode=host
+_crossdirect=false
+pkgname=qt5-feedback
+pkgdesc="Qt Tactile Feedback Add-on Module"
+pkgver=0.0.0.20150918
+pkgrel=7
+_arches=specific
+arch=(aarch64)
+license=(
+    GPL3
+    LGPL
+    FDL
+    custom
+)
+url=https://github.com/qtproject/qtfeedback
+depends=(qt5-declarative)
+makedepends=(git)
+_commit=28ca62414901502189ea28ef2efd551386187619
+source=(
+    "git+https://github.com/qtproject/qtfeedback.git#commit=${_commit}"
+)
+sha256sums=(
+    SKIP
+)
+
+build() {
+    cd qtfeedback
+    qmake-qt5
+    make
+}
+
+package() {
+    cd qtfeedback
+    make INSTALL_ROOT="$pkgdir" install
+    install -Dm644 LGPL_EXCEPTION.txt "$pkgdir"/usr/share/licenses/$pkgname/LGPL_EXCEPTION.txt
+}
