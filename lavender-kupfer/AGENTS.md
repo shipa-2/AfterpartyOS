@@ -103,6 +103,9 @@ values against vendor sources and hardware logs.
 
 ## Known pitfalls
 
+- The image build's `*-boot.img` is a 500 MB ext2 boot partition containing
+  `/aboot.img`; extract `aboot.img` with `debugfs` and flash that to `boot`
+  (flashing the ext2 partition image fails with Volume Full).
 - Missing `a512_zap.mbn` at the default firmware path breaks early GPU bring-up.
 - Missing camera `vdd_sec-supply` causes dummy-regulator warnings; verify DTS
   supplies against the board schematic/vendor DTS.

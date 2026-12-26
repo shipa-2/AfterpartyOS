@@ -67,12 +67,23 @@ fails.
    fastboot flash vbmeta /tmp/opencode/lavender-vbmeta.img
    ```
 
-4. Flash the camera-fixed boot image to `boot`:
+4. Extract and flash the Android boot image (`aboot.img`) from the Kupfer boot
+   partition image. The `.cache/images/...-boot.img` file is a **500 MB ext2
+   partition image** containing `/boot/Image.gz`, `/boot/dtbs`,
+   `/boot/initramfs-linux.img` and the generated `/aboot.img`; flashing that
+   ext2 image directly to the 64 MB `boot` partition fails with
+   `Volume Full`.
 
    ```sh
-   fastboot flash boot \
-       .cache/images/sdm660-xiaomi-lavender-shenchao-plasma-mobile-boot.img
+   BOOTPART=.cache/images/sdm660-xiaomi-lavender-shenchao-plasma-mobile-boot.img
+   ABOOT=/tmp/opencode/lavender-aboot.img
+   rm -f "$ABOOT"
+   debugfs -R "dump /aboot.img $ABOOT" "$BOOTPART"
+   file "$ABOOT"   # expect "Android bootimg ..."
+   fastboot flash boot "$ABOOT"
    ```
+
+   Keep the extracted file as `lavender-aboot.img` (about 29 MB) when flashing.
 
 5. Flash the verified RAW-only sparse image to `userdata`:
 
