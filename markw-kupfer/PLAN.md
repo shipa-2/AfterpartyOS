@@ -19,6 +19,19 @@ RX/TX assumption.
 | CP7 — Verify Wi-Fi/Bluetooth/audio/modem/GPS/camera/charger/suspend | pending |
 | CP8 — Add real vendor GPU zap firmware to a private/production image | pending |
 
+## First flash attempt (2026-12-26)
+
+- Flashed `aboot.bin` (40M, lk2nd+qhypstub+Android boot image) to `boot`
+  and verified RAW-only sparse `userdata` (8.5G) to markw.
+- First boot: host briefly enumerated a Kupfer USB gadget
+  (`1d6b:0104`, Product `Arch Linux ARM`, RNDIS interface) for ~0.5 s, then
+  it disconnected and did not reappear; no fastboot device afterward.
+- Follow-up test flashing plain `aboot.img` over the lk2nd boot layout made the
+  phone show a MI-logo bootloop (expected if lk2nd/qhypstub is required).
+- Next: re-enter fastboot (`Volume Down + Power`) and restore the lk2nd boot
+  image; collect logs via USB/network or lk2nd fastboot (`oem log`) and debug
+  why the booted kernel resets/disconnects. No UART RX/TX is available.
+
 ## Flashlight patch checkpoint
 
 - Driver: `afterparty/pkgbuilds/linux/msm8953/0001-leds-qcom-pmi8950-torch-and-dts.patch`

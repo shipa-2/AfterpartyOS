@@ -19,6 +19,12 @@ behavior is verified on the phone.
 | Camera userspace | `libcamera` 0.7.2 + IPA/tools + GStreamer/PipeWire libcamera plugins installed; tuning YAMLs load; DMA-heap udev rule applied. Latest image has patched `plasma-camera 27.03.70-1` and `linux-sdm660 7.2.15-3`. |
 | Camera rotation DTB | Flashed image reports main 270 / front 90; visual upright check in Plasma Camera pending user confirmation. |
 | Camera preview patch | Binned preview + full-res still capture patch built/installed; UI framerate check pending user confirmation. |
+| Wi-Fi | **Verified** — user-confirmed working. |
+| Bluetooth | **Verified** — user-confirmed working. |
+| Audio | **Verified** — user-confirmed working end-to-end. |
+| Charging / battery | **Verified** — user-confirmed working. |
+| Suspend | **Verified** — user-confirmed working. |
+| GPS | **Broken** — user-reported broken; not working yet. |
 
 ## Local fixes that must stay in the packages
 
@@ -48,17 +54,15 @@ behavior is verified on the phone.
   (CCI0 `0x18`, CSIPHY0, MCLK0/gpio32, reset gpio48). Optional.
 - **Modem:** remoteproc probe reported missing `mba.mbn` / `dog_hb` task
   starvation. Cellular voice/data has not been verified.
-- **Wi-Fi (WCN3990/ath10k):** driver loads/packaging is present, but crashes or
-  log spam were observed. Needs focused bring-up and testing.
 - **Sensor registry:** `qcom_sns_reg` reports missing
   `qcom/sensors/sns.reg` firmware; sensors (accelerometer/orientation) may not
   work yet.
 - **USB networking / host enumeration:** no host-side USB enumeration was
   verified in Linux mode; UART is the reliable debug channel. USB gadget/ADB
   behavior should be checked separately.
-- **Audio / telephony / charging:** packages and UART config are included, but
-  full end-to-end validation (especially voice-call routing) still needs
-  hardware testing.
+- **Telephony:** modem/calls/SMS/data still blocked by modem staying offline;
+  audio/charging/Wi-Fi/Bluetooth/suspend are verified separately.
+- **GPS:** user-reported broken; investigate QMI LOC/modem offline state.
 - **`fastboot reboot`:** unreliable on this bootloader. Use power-cycle or retry.
 
 ## Hardware verification checklist for future changes

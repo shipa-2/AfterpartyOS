@@ -52,15 +52,15 @@ means no on-device test yet. Detailed evidence and next steps are in
 | USB networking / SSH | **Verified** (`usb0`, `172.16.42.1`) | Unverified | Unverified |
 | UART console | **Verified** (`/dev/ttyUSB0`) | Unverified | Unavailable on test unit |
 | Flashing + sparse userdata | **Verified** (RAW-only sparse) | Unverified | Unverified |
-| Wi-Fi | **Open** (driver loads; stability unverified) | Unverified | Unverified |
-| Bluetooth | Unverified | Unverified | Unverified |
+| Wi-Fi | **Verified** | Unverified | Unverified |
+| Bluetooth | **Verified** | Unverified | Unverified |
 | Modem / calls / SMS / data | **Open** (modem+SIM seen; stays offline, `DeviceNotReady`) | Unverified | Unverified |
-| GPS | Unverified | Unverified | Unverified |
-| Audio | Unverified | Unverified | Unverified |
+| GPS | **Broken** | Unverified | Unverified |
+| Audio | **Verified** | Unverified | Unverified |
 | Cameras | **Verified** (rear S5KGM1 + front OV13855, preview/stills) | Unverified | Unverified |
 | Flashlight | **Verified** (`white:flash`) | Unverified | **Built** (PMI8950 torch; hardware test pending) |
-| Charging / battery | Unverified | Unverified | Unverified |
-| Suspend | Unverified | Unverified | Unverified |
+| Charging / battery | **Verified** | Unverified | Unverified |
+| Suspend | **Verified** | Unverified | Unverified |
 
 ## Build and CI
 

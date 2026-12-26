@@ -21,15 +21,15 @@ Status key:
 | USB networking / SSH | Verified — `usb0` SSH at `172.16.42.1` used for debugging | Unverified | Unverified |
 | UART console | Verified — `/dev/ttyUSB0`, 115200 8N1 | Unverified | Unavailable on the test unit (no RX/TX wired) |
 | Flashing | Verified — `boot` + `vbmeta` + RAW-only sparse `userdata`; `make_sparse.py`/`check_sparse.py` verified | Unverified | Unverified — do not flash unverified artifacts |
-| Wi-Fi | Open — WCN3990/ath10k driver loads, but stability/crash-spam unverified | Unverified | Unverified |
-| Bluetooth | Unverified | Unverified | Unverified |
+| Wi-Fi | Verified — user-confirmed working on lavender | Unverified | Unverified |
+| Bluetooth | Verified — user-confirmed working on lavender | Unverified | Unverified |
 | Modem / calls / SMS / data | Open — ModemManager sees modem, IMEI, SIM in slot 2 and `rmnet_ipa0`, but DMS stays `offline` with `DeviceNotReady`; calls/data do not work yet | Unverified | Unverified |
-| GPS | Unverified | Unverified | Unverified |
-| Audio | Unverified end-to-end | Unverified | Unverified |
+| GPS | Broken — user-reported not working on lavender | Unverified | Unverified |
+| Audio | Verified — user-confirmed working end-to-end | Unverified | Unverified |
 | Cameras | Verified — rear S5KGM1 + front OV13855 probe, capture, binned preview, full-res stills and rotation (270°/90°) accepted in Plasma Camera | Unverified | Unverified |
 | Flashlight | Verified — LED `white:flash` on/off works; Plasma tile check previously pending | Unverified | Built — PMI8950 dual-channel torch driver (`leds-qcom-pmi8950-torch.ko`) and DTB `white:flash` node cross-built; hardware test pending |
-| Charging / battery | Unverified end-to-end | Unverified | Unverified |
-| Suspend | Unverified | Unverified | Unverified |
+| Charging / battery | Verified — user-confirmed working | Unverified | Unverified |
+| Suspend | Verified — user-confirmed working | Unverified | Unverified |
 
 ## Evidence and links
 
