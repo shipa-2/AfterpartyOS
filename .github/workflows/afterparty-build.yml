@@ -1,0 +1,115 @@
+name: AfterpartyOS image build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: afterparty-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build ${{ matrix.profile }}
+    runs-on: self-hosted
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - profile: lavender
+          - profile: markw
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Check self-hosted runner prerequisites
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "workspace=$GITHUB_WORKSPACE"
+          echo "runner=$RUNNER_NAME arch=$(uname -m) user=$(id -un)"
+          command -v python3
+          command -v git
+          if command -v docker >/dev/null 2>&1; then
+            docker info >/dev/null
+            echo "docker: available"
+          elif command -v podman >/dev/null 2>&1; then
+            podman info >/dev/null
+            echo "podman: available (ci-build.sh will provide a docker shim)"
+          else
+            echo "ERROR: self-hosted runner needs docker or podman (no sudo required)" >&2
+            exit 1
+          fi
+
+      - name: Cross-compile AfterpartyOS image
+        shell: bash
+        run: |
+          set -euo pipefail
+          ./afterparty/scripts/ci-build.sh "${{ matrix.profile }}"
+
+      - name: Upload flashable artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: afterparty__${{ matrix.profile }}__${{ github.sha }}
+          path: dist/${{ matrix.profile }}/**
+          if-no-files-found: error
+          retention-days: 14
+
+  release:
+    name: Publish release assets
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: self-hosted
+    timeout-minutes: 60
+    steps:
+      - name: Download build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+
+      - name: Flatten and prefix release files
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p release
+          shopt -s nullglob
+          for dir in release-assets/*/; do
+            artif_name="$(basename "$dir")"
+            profile="$(printf '%s' "$artif_name" | sed -E 's/^afterparty__([^_]+)__.*/\1/')"
+            for f in "$dir"*; do
+              cp "$f" "release/${profile}-$(basename "$f")"
+            done
+          done
+          (cd release && sha256sum $(ls | grep -v '^SHA256SUMS$') > SHA256SUMS)
+          ls -lh release
+
+      - name: Create GitHub release and upload images
+        uses: softprops/action-gh-release@v2
+        with:
+          files: release/*
+          generate_release_notes: true
+          body: |
+            AfterpartyOS images built from `${{ github.sha }}`.
+
+            Artifacts include:
+            - `<profile>-aboot.img` — Android boot image to flash to `boot`
+            - `<profile>-boot-partition.img` — Kupfer boot partition image
+            - `<profile>-root.img.zst` — compressed root filesystem image
+            - `<profile>-userdata.rawsparse.img.zst` (or `.part-*` chunks) — RAW-only sparse userdata image
+            - `<profile>-SHA256SUMS` / `<profile>-build-info.txt`
+            - `SHA256SUMS` — combined checksums for the flattened release files
+
+            If the userdata image was split into `.part-00`, `.part-01`, ... chunks, concatenate them first:
+            `cat lavender-userdata.rawsparse.img.zst.part-* > userdata.rawsparse.img.zst` then `zstd -d`.
+
+            flashing is hardware-specific: read the port documentation and `docs/FLASHING.md` / `docs/SAFETY.md` before flashing.

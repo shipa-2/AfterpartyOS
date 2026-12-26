@@ -1,0 +1,13 @@
+[Unit]
+Description=Configure lavender modem SIM, modes and APN
+After=lavender-modem-setup.service ModemManager.service
+Wants=lavender-modem-setup.service
+
+[Service]
+Type=simple
+ExecStart=/usr/libexec/lavender-modem-watch
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

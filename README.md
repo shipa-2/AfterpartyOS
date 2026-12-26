@@ -25,14 +25,42 @@ Future directories follow the same naming pattern, for example
 
 ## Projects
 
+### AfterpartyOS distribution
+
+| Directory | Purpose | Build targets | CI | Docs |
+| --- | --- | --- | --- | --- |
+| [`afterparty/`](afterparty/) | AfterpartyOS distro tree: fork of Kupfer's build stack, package recipes, branding and image export scripts | `lavender` (Redmi Note 7, SDM660), `lavender-boe`, `lavender-tianma`, `markw` (Redmi 4 Prime, MSM8953) | Self-hosted GitHub Actions, no-sudo cross-compile via Docker/rootless Podman; artifacts + tag releases | [README](afterparty/README.md), [AGENTS](afterparty/AGENTS.md), [PLAN](afterparty/PLAN.md) |
+
+### Port workspaces and hardware notes
+
 | Directory | Device | SoC | Distribution | Status | Docs |
 | --- | --- | --- | --- | --- | --- |
-| [`lavender-kupfer/`](lavender-kupfer/) | Xiaomi Redmi Note 7 (`lavender`) | SDM660 | Kupfer / Plasma Mobile | Boots with GPU, touch, UART, RAW sparse flashing, rear/front camera capture and rear flashlight LED (`white:flash`); latest camera/flashlight fixes flashed | [README](lavender-kupfer/README.md), [PLAN](lavender-kupfer/PLAN.md), [general docs](lavender-kupfer/docs/README.md), [fixes](lavender-kupfer/fixes/README.md), [hardware](lavender-kupfer/docs/HARDWARE.md) |
+| [`lavender-kupfer/`](lavender-kupfer/) | Xiaomi Redmi Note 7 (`lavender`) | SDM660 | Kupfer / Plasma Mobile (port workspace, builds through `afterparty/` now) | Boots with GPU, touch, UART, RAW sparse flashing, rear/front camera capture and rear flashlight LED (`white:flash`); latest camera/flashlight fixes flashed | [README](lavender-kupfer/README.md), [PLAN](lavender-kupfer/PLAN.md), [general docs](lavender-kupfer/docs/README.md), [fixes](lavender-kupfer/fixes/README.md), [hardware](lavender-kupfer/docs/HARDWARE.md) |
+| `markw-nura/` (sibling workspace, imported as `afterparty/` target `markw`) | Xiaomi Redmi 4 Prime (`markw`) | MSM8953 | Nura/postmarketOS bring-up source -> AfterpartyOS | Kernel 7.1.3 config + PMI8950 torch patches imported into `afterparty/pkgbuilds`; hardware validation pending | `afterparty/README.md`, `afterparty/PLAN.md` |
 
-Planned/related:
+### AfterpartyOS quick start
 
-- `markw-PMOS/` — Xiaomi Redmi 4 Prime (`markw`) postmarketOS port (uploaded
-  separately later; use the same project layout).
+```sh
+# Build one profile (self-hosted runner or local host with docker/podman, no sudo needed)
+./afterparty/scripts/ci-build.sh lavender
+./afterparty/scripts/ci-build.sh markw
+
+# Offline validation for the distro packages
+./afterparty/scripts/validate.sh
+```
+
+Artifacts are written to `dist/<profile>/`: `aboot.img`, `boot-partition.img`,
+`root.img.zst`, RAW-only sparse `userdata.rawsparse.img.zst` (possibly split in
+`.part-*` chunks < 2 GB), `build-info.txt`, and `SHA256SUMS`. The CI workflow
+`.github/workflows/afterparty-build.yml` runs the same commands on a
+self-hosted runner and publishes tag releases.
+
+Runner/CI troubleshooting is in [`afterparty/docs/CI.md`](afterparty/docs/CI.md).
+
+For AI agents: start with [`afterparty/AGENTS.md`](afterparty/AGENTS.md),
+[`afterparty/PLAN.md`](afterparty/PLAN.md) and the port
+[`lavender-kupfer/AGENTS.md`](lavender-kupfer/AGENTS.md). Keep commands
+copy-pasteable and evidence-backed.
 
 ## How this hub is organized
 

@@ -1,7 +1,11 @@
 # Build caches and local tool checkouts (never commit)
 .cache/
 **/.cache/
-**/kupferbootstrap/
+# Local upstream Kupfer tool checkout is not tracked; afterparty/kupferbootstrap is the fork.
+lavender-kupfer/kupferbootstrap/
+afterparty/pkgbuilds/.git/
+afterparty/.cache/
+/out/
 **/node_modules/
 **/build/
 **/dist/

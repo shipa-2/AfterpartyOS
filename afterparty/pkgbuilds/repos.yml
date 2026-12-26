@@ -1,0 +1,57 @@
+kbs_ci_version: "v0.2.0-rc4"
+kbs_min_version: "v0.2.0-rc4"
+remote_url: https://mirror.kupfer.mobi/kupfer/%kupfer_branch%/$arch/$repo
+repos:
+  kupfer_local:
+    local_only: true
+    options:
+      SigLevel: Never
+  boot:
+    options:
+      SigLevel: Never
+  cross:
+    options:
+      SigLevel: Never
+  device:
+    options:
+      SigLevel: Never
+  firmware:
+    options:
+      SigLevel: Never
+  linux:
+    options:
+      SigLevel: Never
+  main:
+    options:
+      SigLevel: Never
+  phosh:
+    options:
+      SigLevel: Never
+  plasma_mobile:
+    options:
+      SigLevel: Never
+  gnome_mobile:
+    options:
+      SigLevel: Never
+base_distros:
+  x86_64:
+    # Arch mirror used by the AfterpartyOS builder; explicit HTTPS mirror avoids
+    # IPv6/geo-mirror stalls seen in CI/container networks.
+    remote_url: https://mirror.rackspace.com/archlinux/$repo/os/$arch
+    repos:
+      core: {}
+      extra: {}
+  aarch64:
+    remote_url: http://mirror.archlinuxarm.org/$arch/$repo
+    repos:
+      core: {}
+      extra: {}
+      alarm: {}
+      aur: {}
+  armv7h:
+    remote_url: http://mirror.archlinuxarm.org/$arch/$repo
+    repos:
+      core: {}
+      extra: {}
+      alarm: {}
+      aur: {}

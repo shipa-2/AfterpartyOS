@@ -1,0 +1,62 @@
+# AfterpartyOS Kupfer-derived build configuration template.
+# Paths and repo paths are filled in by scripts/kbs.sh / scripts/ci-build.sh.
+
+[wrapper]
+type = "docker"
+
+[build]
+ccache = true
+clean_mode = true
+crosscompile = true
+crossdirect = true
+threads = 8
+
+[pkgbuilds]
+git_repo = "https://github.com/shipa-2/AfterpartyOS.git"
+git_branch = "main"
+
+[pacman]
+parallel_downloads = 50
+check_space = false
+repo_branch = "dev"
+
+[paths]
+cache_dir = "@CACHE_DIR@"
+chroots = "%cache_dir%/chroots"
+pacman = "%cache_dir%/pacman"
+packages = "%cache_dir%/packages"
+pkgbuilds = "@PKGBUILDS@"
+jumpdrive = "%cache_dir%/jumpdrive"
+images = "%cache_dir%/images"
+ccache = "%cache_dir%/ccache"
+rust = "%cache_dir%/rust"
+
+[profiles]
+current = "lavender"
+
+[profiles.default]
+parent = ""
+device = "sdm660-xiaomi-lavender-shenchao"
+flavour = "plasma-mobile"
+pkgs_include = []
+pkgs_exclude = []
+hostname = "afterparty"
+username = "shipa"
+password = "1"
+size_extra_mb = "3072"
+
+[profiles.lavender]
+parent = "default"
+device = "sdm660-xiaomi-lavender-shenchao"
+
+[profiles.lavender-boe]
+parent = "default"
+device = "sdm660-xiaomi-lavender-boe"
+
+[profiles.lavender-tianma]
+parent = "default"
+device = "sdm660-xiaomi-lavender-tianma"
+
+[profiles.markw]
+parent = "default"
+device = "msm8953-xiaomi-markw"

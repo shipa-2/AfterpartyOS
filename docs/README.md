@@ -11,3 +11,10 @@ Shared documentation for the AfterpartyOS porting hub.
 Device-specific documentation lives inside each port directory, for example
 `lavender-kupfer/docs/` contains flashing, camera, hardware, testing, porting
 and attribution notes for the Redmi Note 7 Kupfer port.
+
+## Distribution build tree
+
+- [`../afterparty/README.md`](../afterparty/README.md) — AfterpartyOS distro tree
+  (Kupfer-based build stack, CI matrix for `lavender` and `markw`)
+- [`../afterparty/docs/CI.md`](../afterparty/docs/CI.md) — self-hosted runner
+  prerequisites and copy-paste troubleshooting

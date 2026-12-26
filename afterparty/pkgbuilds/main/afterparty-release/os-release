@@ -1,0 +1,13 @@
+NAME="AfterpartyOS"
+PRETTY_NAME="AfterpartyOS"
+ID=afterparty
+ID_LIKE=arch
+BUILD_ID=rolling
+VERSION_CODENAME=rolling
+ANSI_COLOR="38;2;255;72;176"
+HOME_URL="https://github.com/shipa-2/AfterpartyOS"
+DOCUMENTATION_URL="https://github.com/shipa-2/AfterpartyOS"
+SUPPORT_URL="https://github.com/shipa-2/AfterpartyOS/issues"
+BUG_REPORT_URL="https://github.com/shipa-2/AfterpartyOS/issues"
+PRIVACY_POLICY_URL="https://github.com/shipa-2/AfterpartyOS"
+LOGO=afterparty-logo

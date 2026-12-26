@@ -9,8 +9,10 @@ directory and read its `AGENTS.md`, `README.md` and `PLAN.md` before editing.
 ## Hub rules
 
 1. **Root is for documentation and the project index.** Do not place package
-   trees, device source, build outputs or caches at the root. Put them inside
-   the relevant `<codename>-<distro>/` directory.
+   trees, device source, build outputs or caches directly at the root. Shared
+   distribution build code lives inside `afterparty/`; per-port docs/patches
+   live inside `<codename>-<distro>/`. Never commit `.cache/`, `dist/`,
+   `src/`, `pkg/`, downloaded tarballs or image artifacts.
 2. **Use the standard project layout** described in `docs/PROJECT_FORMAT.md`:
    each port is self-contained with its own README, AGENTS, PLAN, docs,
    packages/patches, scripts, reference files and build config.
@@ -45,7 +47,9 @@ directory and read its `AGENTS.md`, `README.md` and `PLAN.md` before editing.
 | `docs/PROJECT_FORMAT.md` | Required layout (general docs + per-fix `fixes/<slug>/README.md`) |
 | `docs/ADDING_A_PROJECT.md` | Checklist for adding another phone/distro port |
 | `docs/SAFETY.md` | Shared hardware and flashing safety rules |
-| `<codename>-<distro>/` | Self-contained port workspace |
+| `afterparty/` | AfterpartyOS distro tree (Kupfer fork, package recipes, profiles, CI build scripts) |
+| `.github/workflows/afterparty-build.yml` | Self-hosted no-sudo cross-compile workflow for `lavender` and `markw` |
+| `<codename>-<distro>/` | Self-contained port workspace and hardware notes |
 
 ## Workflow for agents
 

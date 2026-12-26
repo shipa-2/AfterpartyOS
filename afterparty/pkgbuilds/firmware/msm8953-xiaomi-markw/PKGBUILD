@@ -1,0 +1,20 @@
+_mode=cross
+_nodeps=true
+pkgname=firmware-msm8953-xiaomi-markw
+pkgver=0.1
+pkgrel=1
+_arches=specific
+arch=(aarch64)
+license=(custom:Proprietary)
+options=(!strip)
+source=(
+    README
+)
+sha256sums=(
+    af06be1c536cb751187ceb8112cd20a45d0c2ca0a2825a5f4d4f06476a53f995
+)
+_fwdir="/usr/lib/firmware/qcom/msm8953/xiaomi/markw"
+
+package() {
+    install -Dm644 "$srcdir"/README "$pkgdir/$_fwdir/README.afterparty"
+}

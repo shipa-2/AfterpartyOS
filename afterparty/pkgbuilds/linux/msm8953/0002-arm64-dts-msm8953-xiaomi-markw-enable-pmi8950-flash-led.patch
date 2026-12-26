@@ -1,0 +1,15 @@
+diff --git a/arch/arm64/boot/dts/qcom/msm8953-xiaomi-markw.dts b/arch/arm64/boot/dts/qcom/msm8953-xiaomi-markw.dts
+index 3fb7b1a..f3e7804 100644
+--- a/arch/arm64/boot/dts/qcom/msm8953-xiaomi-markw.dts
++++ b/arch/arm64/boot/dts/qcom/msm8953-xiaomi-markw.dts
+@@ -331,3 +331,10 @@ &wcd_codec {
+ 	qcom,mbhc-vthreshold-high = <75 225 450 510 540>;
+ 	qcom,mbhc-vthreshold-low = <25 200 325 500 530>;
+ };
++
++&pmi8950_flash_led {
++	label = "white:flash";
++	qcom,torch-max-microamp = <50000>;
++
++	status = "okay";
++};

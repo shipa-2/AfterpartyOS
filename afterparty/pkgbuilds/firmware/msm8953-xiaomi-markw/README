@@ -1,0 +1,5 @@
+AfterpartyOS firmware placeholder for Xiaomi Redmi 4 Prime (markw).
+
+The GPU zap shader (a506_zap.mdt / a506_zap.b02) is device-specific vendor
+firmware and is NOT redistributed here. Copy it from the phone's own Android
+firmware partitions when preparing a production image.

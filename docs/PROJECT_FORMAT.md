@@ -81,3 +81,12 @@ commands, firmware paths) for another agent to reproduce the result.
   as profiles/packages, not as separate top-level ports.
 - Update the root `README.md` table whenever a port is added or its status
   changes.
+
+
+## AfterpartyOS distribution tree
+
+`afterparty/` is a shared distribution directory (not a phone port) holding the
+AfterpartyOS fork of Kupfer's build stack: `kupferbootstrap/`, `pkgbuilds/`,
+`config/`, `scripts/`, with `README.md`, `AGENTS.md` and `PLAN.md` documenting
+copy-pasteable build/CI commands and hardware evidence status. Per-port
+experiments and hardware notes remain in `<codename>-<distro>/`.

@@ -1,0 +1,19 @@
+src/
+pkg/
+*.pkg*
+
+prebuilts*
+
+.srcinfo_initialised.json
+.srcinfo_meta.json
+.SRCINFO
+
+repos.local.yml
+
+# downloaded/cached sources and generated artifacts
+*.tar.gz
+*.tar.xz
+*.tar.zst
+*.tar.bz2
+*.zip
+*.img

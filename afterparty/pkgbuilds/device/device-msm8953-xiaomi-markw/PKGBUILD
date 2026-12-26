@@ -1,0 +1,28 @@
+_mode=cross
+_nodeps=true
+pkgname=device-msm8953-xiaomi-markw
+pkgdesc="Xiaomi Redmi 4 Prime (AfterpartyOS)"
+pkgver=0.1
+pkgrel=1
+_arches=specific
+arch=(aarch64)
+license=(MIT)
+depends=(
+    device-msm8953-common
+    firmware-msm8953-xiaomi-markw
+    qbootctl
+    q6voiced
+)
+source=(
+    deviceinfo
+    machine-info
+)
+sha256sums=(
+    f29207b2cb871eb33345d916e946369d1451ba1e932db373abc92c9ca9b76053
+    d147c7f34bf22c96b4ae12127885559ac4c52f70e9e632e0eb8b963eb2b32d95
+)
+
+package() {
+    install -Dm644 "$srcdir"/deviceinfo "$pkgdir"/etc/kupfer/deviceinfo
+    install -Dm644 "$srcdir"/machine-info "$pkgdir"/etc/machine-info
+}

@@ -1,0 +1,22 @@
+_mode=cross
+_nodeps=true
+pkgname=afterparty-release
+pkgdesc="AfterpartyOS release identity (Kupfer-based mobile Linux)"
+pkgver=0.1
+pkgrel=1
+_arches=specific
+arch=(any)
+license=(MIT)
+install=afterparty-release.install
+source=(
+    os-release
+    afterparty-release.install
+)
+sha256sums=(
+    e29ca0ace790f6c7718e2b985f5097bdc62c86e816e659333050c21e3b1a2863
+    b589e1ef0011d97dc8d606fab08bfd4eba2ff7d35271b05e94602fba54a7983c
+)
+
+package() {
+    install -Dm644 "$srcdir"/os-release "$pkgdir"/usr/lib/afterparty/os-release
+}

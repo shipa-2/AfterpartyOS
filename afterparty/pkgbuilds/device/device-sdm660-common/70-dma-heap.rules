@@ -1,0 +1,6 @@
+# Camera on libcamera's software ISP uses the system DMA heap. Keep CMA heaps
+# root-only so libcamera falls back to /dev/dma_heap/system instead of the
+# fragmented reserved CMA pool.
+SUBSYSTEM=="dma_heap", KERNEL=="system", GROUP="video", MODE="0660"
+SUBSYSTEM=="dma_heap", KERNEL!="system", GROUP="root", MODE="0600"
+KERNEL=="udmabuf", GROUP="video", MODE="0660"

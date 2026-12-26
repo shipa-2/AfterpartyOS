@@ -1,0 +1,49 @@
+# Maintainer: AfterpartyOS contributors (ported from postmarketOS modem/qcom-diag)
+_mode=cross
+pkgname=qcom-diag
+pkgdesc="Routing of diagnostics related messages between host and Qualcomm subsystems"
+pkgver=0_git20250324
+pkgrel=2
+_arches=specific
+arch=(aarch64)
+license=(BSD-3-Clause)
+url=https://github.com/linux-msm/diag
+depends=(
+    glibc
+    qrtr-git
+    systemd
+    systemd-libs
+)
+makedepends=(
+    qrtr-git
+    systemd-libs
+)
+_commit=29277ef0bcbe22468a3836b796dc525ba6df87f3
+source=(
+    "diag-${_commit}.tar.gz::https://github.com/linux-msm/diag/archive/${_commit}.tar.gz"
+    diag-router.service
+)
+sha256sums=(
+    9d52f54229e046576b629a32ad4306fbbbc85d39b8357876dfa55369f62d7c7b
+    64e00622730ad89f2021d08d01b0c09cb3bba274e345dc65eaa6b0b8174772c4
+)
+
+build() {
+    cd "diag-${_commit}"
+    # In Kupfer's cross mode the target aarch64 sysroot is mounted inside the
+    # native x86_64 build chroot at /chroots/build_aarch64. Its libc.so linker
+    # script uses absolute /usr/lib paths, so pass --sysroot so ld resolves
+    # libc and libudev from the target sysroot rather than the host chroot.
+    if [ -d /chroots/build_aarch64 ]; then
+        make prefix=/usr CC="$CC --sysroot=/chroots/build_aarch64" all
+    else
+        make prefix=/usr all
+    fi
+}
+
+package() {
+    cd "diag-${_commit}"
+    make prefix=/usr DESTDIR="$pkgdir" install
+    install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/COPYING"
+    install -Dm644 "$srcdir/diag-router.service" "$pkgdir/usr/lib/systemd/system/diag-router.service"
+}
