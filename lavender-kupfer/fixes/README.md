@@ -16,5 +16,6 @@ hardware and any remaining caveats. General port documentation stays in
 | [`camera-dma-heap/`](camera-dma-heap/README.md) | DMA-buf permissions | verified |
 | [`camera-preview-binned/`](camera-preview-binned/README.md) | Plasma Camera preview/stills | built/installed/flashed; UI confirmation pending |
 | [`plasma-mobile-packages/`](plasma-mobile-packages/README.md) | Plasma Mobile package set | verified boot/UI |
+| [`flashlight/`](flashlight/README.md) | PM660L rear flash/torch LED | flashed; `white:flash` sysfs on/off verified, visual check pending |
 
 General docs: [`../docs/README.md`](../docs/README.md).

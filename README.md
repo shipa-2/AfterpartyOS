@@ -27,7 +27,7 @@ Future directories follow the same naming pattern, for example
 
 | Directory | Device | SoC | Distribution | Status | Docs |
 | --- | --- | --- | --- | --- | --- |
-| [`lavender-kupfer/`](lavender-kupfer/) | Xiaomi Redmi Note 7 (`lavender`) | SDM660 | Kupfer / Plasma Mobile | Boots with GPU, touch, UART, RAW sparse flashing and rear/front camera capture; latest image with camera preview/rotation fixes flashed (UI visual check pending) | [README](lavender-kupfer/README.md), [PLAN](lavender-kupfer/PLAN.md), [general docs](lavender-kupfer/docs/README.md), [fixes](lavender-kupfer/fixes/README.md), [hardware](lavender-kupfer/docs/HARDWARE.md) |
+| [`lavender-kupfer/`](lavender-kupfer/) | Xiaomi Redmi Note 7 (`lavender`) | SDM660 | Kupfer / Plasma Mobile | Boots with GPU, touch, UART, RAW sparse flashing, rear/front camera capture and rear flashlight LED (`white:flash`); latest camera/flashlight fixes flashed | [README](lavender-kupfer/README.md), [PLAN](lavender-kupfer/PLAN.md), [general docs](lavender-kupfer/docs/README.md), [fixes](lavender-kupfer/fixes/README.md), [hardware](lavender-kupfer/docs/HARDWARE.md) |
 
 Planned/related:
 

@@ -30,7 +30,8 @@ References:
 | CP7 — Hardware flash & boot (Shenchao) | done (latest boot + RAW-only sparse userdata flashed 2026-12-26) |
 | CP8 — Camera bring-up (rear S5KGM1, front OV13855) | kernel/userspace capture done; preview/rotation UI check pending |
 | CP9 — Optional depth camera S5K5E8 | not started |
-| CP10 — Other subsystems (WiFi/modem/sensors/audio/USB) | open / partially verified |
+| CP10 — Flashlight/torch LED (PM660L) | done (flashed; `white:flash` sysfs on/off verified, visual check pending) |
+| CP11 — Other subsystems (WiFi/modem/sensors/audio/USB/GPS) | open / partially verified |
 
 ## What is verified on hardware
 
@@ -59,6 +60,19 @@ References:
   unavailable `index-fm`, adds `plasma-camera`) and `qt5-feedback` for
   `hfd-service`. See
   [`fixes/plasma-mobile-packages/`](fixes/plasma-mobile-packages/README.md).
+
+## Flashlight (2026-12-26)
+
+- Added `0006-arm64-dts-qcom-sdm660-xiaomi-lavender-enable-flash-led.patch`:
+  `&pm660l_flash` enabled with one white flash LED using ganged channels 1+2
+  (torch 500 mA, flash 1500 mA / 1280 ms).
+- Added `leds_qcom_flash` to `device-sdm660-common` initramfs modules
+  (`device-sdm660-common 0.1-5`, kernel `linux-sdm660 7.2.15-4`).
+- Flashed the rebuilt boot image; `/sys/class/leds/white:flash` appears and is
+  world-writable via `99-flashlight.rules`. Writing `255`/`0` to `brightness`
+  succeeds and reads back `255`/`0`. See `fixes/flashlight/README.md`.
+- Remaining human check: confirm the rear LED physically lights and the Plasma
+  Quick Settings flashlight tile toggles it.
 
 ## Latest camera fixes (verify after flash)
 

@@ -1,0 +1,24 @@
+--- a/arch/arm64/boot/dts/qcom/sdm660-xiaomi-lavender-common.dtsi
++++ b/arch/arm64/boot/dts/qcom/sdm660-xiaomi-lavender-common.dtsi
+@@ -1004,3 +1004,21 @@
+ 		};
+ 	};
+ };
++
++/*
++ * Rear camera flash/torch. The PM660L flash controller drives one physical
++ * white LED through channels 1 and 2 ganged together. Currents/timeouts
++ * follow the vendor DT defaults (flash 1.5 A / 1.28 s, torch 500 mA).
++ */
++&pm660l_flash {
++	status = "okay";
++
++	led-0 {
++		function = LED_FUNCTION_FLASH;
++		color = <LED_COLOR_ID_WHITE>;
++		led-sources = <1>, <2>;
++		led-max-microamp = <500000>;
++		flash-max-microamp = <1500000>;
++		flash-max-timeout-us = <1280000>;
++	};
++};

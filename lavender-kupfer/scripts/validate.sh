@@ -52,7 +52,7 @@ check_local() {
     fi
     echo "ok: $file"
 }
-check_local device/device-sdm660-common/sdm660-common.conf 3c4adb02c20654dc5965e982410d9844fe5f5077956568ac3611957904886c51
+check_local device/device-sdm660-common/sdm660-common.conf d127e846458937d762606134a99110cab8a0400d8ab1a7201712ea037862e726
 check_local device/device-sdm660-common/sdm660.lst 54bb501681c29bbe59383adc2ce7c01fe59fc2e10e1aca3433cd4c8b8e9814a2
 check_local device/device-sdm660-common/sdm660_callaudio.lst 5fe3bafa0c952816e6bd4e5e0d59df4492ef46382b4cf77ae9d5230efe0a2520
 check_local device/device-sdm660-common/bootmac-bt.lst 8b9dd32c65dfe055daf42049e16ff442e4a5314c12d2ec0b684e9958b09aca87

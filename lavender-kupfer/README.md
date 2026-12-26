@@ -44,7 +44,10 @@ Verified on hardware unless marked otherwise:
   `27.03.70-1`, installed DTB rotation values confirmed (main 270, front 90).
   Visual confirmation of upright preview and preview framerate in Plasma
   Camera is still pending; see `PLAN.md`.
-- Known open items: depth camera wiring, libcamera sensor helpers/static
+- Rear flashlight LED works as `/sys/class/leds/white:flash` (PM660L flash
+  controller); sysfs on/off verified after flashing `linux-sdm660 7.2.15-4`.
+- Known open items: modem (diag-router/wwan data port) + GPS, depth camera
+  wiring, libcamera sensor helpers/static
   properties warnings, microSD partition path, modem/remoteproc firmware,
   Wi-Fi stability and sensor registry firmware. See `docs/HARDWARE.md` and
   `PLAN.md`.
