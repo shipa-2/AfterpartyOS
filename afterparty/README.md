@@ -11,14 +11,17 @@ identity, local port packages/patches and a reproducible CI pipeline.
 
 ## Targets
 
+Per-device feature status (standalone evidence, not inherited from any other
+distribution) is in [`../docs/DEVICE_FEATURES.md`](../docs/DEVICE_FEATURES.md).
+
 | Profile | Device | SoC | Desktop | Status |
 | --- | --- | --- | --- | --- |
 | `lavender` (default) | Xiaomi Redmi Note 7 Shenchao (`sdm660-xiaomi-lavender-shenchao`) | SDM660 | Plasma Mobile | CI image build; hardware support tracked in [`../lavender-kupfer/`](../lavender-kupfer/) |
 | `lavender-boe` / `lavender-tianma` | Other Redmi Note 7 panel variants | SDM660 | Plasma Mobile | CI image build; hardware-unverified variants |
-| `markw` | Xiaomi Redmi 4 Prime (`msm8953-xiaomi-markw`) | MSM8953 | Plasma Mobile | CI image build scaffold from `markw-nura` work; hardware validation pending |
+| `markw` | Xiaomi Redmi 4 Prime (`msm8953-xiaomi-markw`) | MSM8953 | Plasma Mobile | Kernel/device packages cross-built; image/hardware validation pending |
 
 `markw` uses the `msm8953-mainline` Linux 7.1.3 kernel configuration and the
-PMI8950 torch/flash patches imported from the local `markw-nura` bring-up.
+PMI8950 torch/flash patches from the markw bring-up workspace.
 Vendor GPU zap firmware (`a506_zap.mdt`/`a506_zap.b02`) is not redistributed in
 this repository; put the phone's own files in the firmware package/image when
 preparing a production build.
@@ -95,6 +98,8 @@ AfterpartyOS's `_mode=cross` kernel/device packages.
 
 - `aboot.img` — Android boot image extracted from the Kupfer boot partition image;
   this is the file flashed to `boot` on Android-v0 devices like lavender
+- `aboot.bin` — when present (lk2nd devices such as `markw`), complete
+  lk2nd+qhypstub+Android boot image from the boot filesystem
 - `boot-partition.img` — full Kupfer boot partition image
 - `root.img.zst` — compressed root filesystem image
 - `userdata.rawsparse.img.zst` or `userdata.rawsparse.img.zst.part-XX` — RAW-only
@@ -116,8 +121,8 @@ the port's `docs/FLASHING.md` first. For lavender see
 ## Attribution
 
 AfterpartyOS is built on Kupfer (`kupferbootstrap`, package recipes and
-flavours), postmarketOS/pmaports references, `sdm660-mainline/linux`,
-`msm8953-mainline/linux`, Cheip OS patches, `markw-nura` bring-up work and
+flavours), upstream pmaports references, `sdm660-mainline/linux`,
+`msm8953-mainline/linux`, Cheip OS patches, markw bring-up patches and
 many upstream kernel/userspace projects. Preserve upstream headers, SPDX tags
 and package licenses. See [`LICENSE`](kupferbootstrap/LICENSE) for the forked
 bootstrap license and each package's `PKGBUILD`/license files for package terms.

@@ -65,5 +65,5 @@ directory and read its `AGENTS.md`, `README.md` and `PLAN.md` before editing.
 
 Follow `docs/ADDING_A_PROJECT.md`. Name the directory `<codename>-<distro>`
 (lowercase codename and distro, hyphen-separated), for example
-`lavender-kupfer/` or `markw-PMOS/` (match existing naming or use lowercase
+`lavender-kupfer/` or `markw-kupfer/` (match existing naming or use lowercase
 consistently). Include the port in the root projects table.

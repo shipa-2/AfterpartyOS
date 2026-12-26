@@ -1,36 +1,49 @@
 # AfterpartyOS / Kupfer port — Xiaomi Redmi 4 Prime (`markw`, MSM8953)
 
-This directory documents the **AfterpartyOS** (Kupfer-based) port to the
+This directory documents the **AfterpartyOS** (Kupfer-forked) port to the
 Xiaomi Redmi 4 Prime (`markw`, Snapdragon 625 / MSM8953). The buildable port
 lives in [`../afterparty/`](../afterparty/) under the `markw` profile.
 
-> **Hardware constraint:** this unit has **no UART RX/TX connected**, so
-> bring-up must use fastboot/USB/SSH or on-device logs only. Do not assume
-> serial console output is available.
+> **Hardware constraint:** the test unit has **no UART RX/TX wired**, so
+> bring-up uses fastboot, USB networking/SSH or on-device logs only.
 
-## Status
+## Feature table
 
-| Checkpoint | Status | Evidence |
+Statuses are standalone AfterpartyOS evidence: `Built` = cross-compiled but not
+tested on hardware, `Unverified` = no on-device test yet. Full cross-device
+matrix: [`../docs/DEVICE_FEATURES.md`](../docs/DEVICE_FEATURES.md).
+
+| Feature | Status | Notes |
 | --- | --- | --- |
-| MSM8953 `7.1.3-r0` kernel + markw DTB cross-build | done (host build) | `linux-msm8953-7.1.3-1` contains `msm8953-xiaomi-markw.dtb` |
-| PMI8950 torch driver in kernel package | done (host build) | `leds-qcom-pmi8950-torch.ko` in kernel package; DTS enables `pmi8950_flash_led` as `white:flash` |
-| Device package `device-msm8953-xiaomi-markw` | built (host) | deviceinfo/machine-info package; hardware validation pending |
-| Firmware package `firmware-msm8953-xiaomi-markw` | placeholder built | vendor GPU zap files are **not** redistributed; add from phone |
-| AfterpartyOS image build | pending/first CI run | `.github/workflows/afterparty-build.yml` matrix `markw`; local image build in progress |
-| Display / touch / audio / Wi-Fi / modem / GPS / camera / charger / suspend | unverified on AfterpartyOS | import/validate from [`../`](../README.md) and `markw-nura` bring-up notes |
+| Boot to Plasma Mobile | Built, Unverified | `linux-msm8953 7.1.3-1` + `msm8953-xiaomi-markw.dtb` cross-built; local full image + lk2nd `aboot.bin` built; hardware test pending |
+| Display | Unverified | markw DTB built; check panel/simpledrm logs on device |
+| Touch | Unverified | touch nodes need on-device validation |
+| GPU acceleration | Unverified | vendor `a506_zap.mdt` / `a506_zap.b02` not redistributed in placeholder firmware package |
+| USB networking / SSH | Unverified | no UART; USB is the planned debug path |
+| UART console | Unavailable | no RX/TX wired on this unit |
+| Flashing | Unverified | validate image and checksums before fastboot |
+| Wi-Fi / Bluetooth | Unverified | kernel config includes combo drivers; test pending |
+| Modem / calls / SMS / data | Unverified | test after boot |
+| GPS | Unverified | test after boot |
+| Audio | Unverified | AW8738/WCD codec drivers in config; UCM/userspace not ported yet |
+| Cameras | Unverified | S5K3L8 rear / OV5670 front drivers enabled in config; userspace test pending |
+| Flashlight | Built, Unverified | PMI8950 dual-channel torch driver + `white:flash` DTB node cross-built; hardware test pending |
+| Charging / battery | Unverified | PMI8950 SMBCHG/fuel gauge drivers in config |
+| Suspend | Unverified | test after boot |
 
-## What was imported from `markw-nura`
+## What is in the port
 
-- Kernel configuration from the working Nura edge kernel
-  (`config-7.1.3-msm8953`, placed at `afterparty/pkgbuilds/linux/msm8953/config-msm8953.aarch64`).
-- Kernel source tag `v7.1.3-r0` from `msm8953-mainline/linux`.
-- PMI8950 dual-channel torch driver and PMI8950 DTS node from
-  `pmaports-pending-0001.patch` (Kostiantyn Andriiuk / xiaomi-vince work).
-- Markw DTS flashlight enable patch
-  (`0002-arm64-dts-msm8953-xiaomi-markw-enable-pmi8950-flash-led.patch`).
-- `CONFIG_LEDS_QCOM_PMI8950_TORCH=m` added via
-  `afterparty/pkgbuilds/linux/msm8953/extra_config` because the Nura
-  `/proc/config.gz` snapshot predates the in-tree option.
+- Kernel source: `msm8953-mainline/linux` tag `v7.1.3-r0` in
+  `afterparty/pkgbuilds/linux/msm8953/`.
+- Kernel config: `afterparty/pkgbuilds/linux/msm8953/config-msm8953.aarch64`.
+- PMI8950 torch driver + DTS patches:
+  - `0001-leds-qcom-pmi8950-torch-and-dts.patch` (Kostiantyn Andriiuk /
+    xiaomi-vince work, GPL/SPDX preserved)
+  - `0002-arm64-dts-msm8953-xiaomi-markw-enable-pmi8950-flash-led.patch`
+  - `CONFIG_LEDS_QCOM_PMI8950_TORCH=m` in `extra_config`
+- Device package: `device-msm8953-xiaomi-markw` (deviceinfo + machine-info).
+- Firmware package: `firmware-msm8953-xiaomi-markw` placeholder; vendor GPU
+  zap firmware is intentionally not committed.
 
 ## Layout
 
@@ -40,8 +53,8 @@ markw-kupfer/
 ├── AGENTS.md                         AI/contributor rules for this port
 ├── PLAN.md                           checkpoints and open hardware tests
 ├── docs/
-│   ├── HARDWARE.md                   verified/unverified hardware matrix
-│   └── TESTING.md                    build + no-uart test workflow
+│   ├── HARDWARE.md                   device feature table with evidence notes
+│   └── TESTING.md                    build + no-UART test workflow
 └── fixes/
     └── flashlight-pmi8950/README.md  PMI8950 torch fix details
 ```
@@ -52,15 +65,12 @@ markw-kupfer/
 # From hub root; no sudo needed if docker/podman is accessible
 ./afterparty/scripts/ci-build.sh markw
 
-# Outputs: dist/markw/ (aboot.img, boot-partition.img, root.img.zst,
-#          userdata.rawsparse.img.zst[.part-*], build-info.txt, SHA256SUMS)
+# Outputs: dist/markw/ (aboot.bin for lk2nd, aboot.img, boot-partition.img,
+#          root.img.zst, userdata.rawsparse.img.zst[.part-*], build-info.txt, SHA256SUMS)
 ```
-
-For local/manual Kupfer commands see [`../afterparty/README.md`](../afterparty/README.md).
 
 ## Related
 
 - [`../afterparty/`](../afterparty/) — AfterpartyOS distro build stack
-- [`../afterparty/PLAN.md`](../afterparty/PLAN.md) — distro checkpoints
+- [`../docs/DEVICE_FEATURES.md`](../docs/DEVICE_FEATURES.md) — all-device feature matrix
 - [`../lavender-kupfer/`](../lavender-kupfer/) — sibling SDM660/Kupfer port
-- `markw-nura` (external sibling workspace) — source of kernel config and torch patches

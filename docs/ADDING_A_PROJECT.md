@@ -1,7 +1,7 @@
 # Adding another phone/distro port
 
 Use this checklist when creating a new top-level port directory in the hub,
-such as `markw-PMOS/`.
+such as `markw-kupfer/`.
 
 1. **Choose the directory name.** Use `<codename>-<distro>/` and follow
    `docs/PROJECT_FORMAT.md`.

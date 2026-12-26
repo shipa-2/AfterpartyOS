@@ -9,5 +9,5 @@ CONFIG_MODULE_COMPRESS_ZSTD=y
 CONFIG_BLK_DEV_DM_BUILTIN=y
 CONFIG_BLK_DEV_DM=y
 
-# AfterpartyOS markw: PMI8950 dual-channel torch driver from markw-nura patch 0001
+# AfterpartyOS markw: PMI8950 dual-channel torch driver from markw bring-up patch 0001
 CONFIG_LEDS_QCOM_PMI8950_TORCH=m

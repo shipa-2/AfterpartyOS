@@ -1,5 +1,5 @@
 # AfterpartyOS / Kupfer deviceinfo for Xiaomi Redmi 4 Prime (markw)
-# Adapted from the postmarketOS mido deviceinfo and the working markw-nura tree.
+# AfterpartyOS / Kupfer deviceinfo for Xiaomi Redmi 4 Prime (markw).
 deviceinfo_format_version="0"
 deviceinfo_name="Xiaomi Redmi 4 Prime"
 deviceinfo_manufacturer="Xiaomi"

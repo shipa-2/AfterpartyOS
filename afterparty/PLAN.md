@@ -16,7 +16,7 @@ with Xiaomi Redmi Note 7 (`lavender`, SDM660) and Xiaomi Redmi 4 Prime
 | CP3 — Profiles/config for lavender variants + markw | done |
 | CP4 — No-sudo self-hosted CI workflow + artifact export | workflow + scripts added; builder image builds locally with Docker legacy builder; first runner build pending |
 | CP5 — Lavender image built from AfterpartyOS tree in CI | pending CI run |
-| CP6 — Markw image built from AfterpartyOS tree in CI | pending CI run / hardware validation |
+| CP6 — Markw image built from AfterpartyOS tree in CI | local host KBS image built 2026-12-26 (full.img + complete lk2nd/qhypstub aboot.bin); CI run + hardware validation pending |
 | CP7 — Modem/GPS and remaining lavender hardware checkpoints | tracked in [`../lavender-kupfer/PLAN.md`](../lavender-kupfer/PLAN.md) |
 
 ## Verified locally (2026-12-26 host x86_64)
@@ -34,6 +34,11 @@ with Xiaomi Redmi Note 7 (`lavender`, SDM660) and Xiaomi Redmi 4 Prime
 - `cross/qemu-user-static-bin` updated to Debian `10.0.13+ds-0+deb13u1`
   because the old pool file was removed (infrastructure for KBS foreign-chroot
   plumbing; target packages are cross-compiled, not emulated).
+- Local markw image build verified on host x86_64: `msm8953-xiaomi-markw-plasma-mobile-full.img`
+  (8,464,105,472 bytes) with boot filesystem containing `lk2nd.img`,
+  `qhypstub.bin` and `aboot.bin` (41,748,480 bytes). `device-msm8953-xiaomi-markw`
+  pkgrel 2 adds `boot-qhypstub-git` dependency; `ci-build.sh` exports `aboot.bin`
+  when present. Hardware boot/touch/flashlight validation still pending.
 
 ## Implemented in this tree
 
@@ -47,8 +52,8 @@ with Xiaomi Redmi Note 7 (`lavender`, SDM660) and Xiaomi Redmi 4 Prime
   - local lavender packages/patches already used by `../lavender-kupfer/`
   - `main/afterparty-release`
   - `linux/msm8953` updated to `msm8953-mainline` `v7.1.3-r0` with the
-    `markw-nura` config, PMI8950 torch/flash LED patches and
-    `CONFIG_LEDS_QCOM_PMI8950_TORCH=m` (the Nura `/proc/config.gz` snapshot
+    markw kernel config, PMI8950 torch/flash LED patches and
+    `CONFIG_LEDS_QCOM_PMI8950_TORCH=m` (the captured `/proc/config.gz` snapshot
     predates the in-tree driver option, so it is appended via `extra_config`)
   - `device/device-msm8953-xiaomi-markw` and placeholder
     `firmware/msm8953-xiaomi-markw`

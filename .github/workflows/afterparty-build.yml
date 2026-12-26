@@ -102,7 +102,8 @@ jobs:
             AfterpartyOS images built from `${{ github.sha }}`.
 
             Artifacts include:
-            - `<profile>-aboot.img` — Android boot image to flash to `boot`
+            - `<profile>-aboot.img` — Android boot image to flash to `boot` on non-lk2nd devices
+- `<profile>-aboot.bin` — complete lk2nd+qhypstub+boot image for lk2nd devices such as `markw` when present
             - `<profile>-boot-partition.img` — Kupfer boot partition image
             - `<profile>-root.img.zst` — compressed root filesystem image
             - `<profile>-userdata.rawsparse.img.zst` (or `.part-*` chunks) — RAW-only sparse userdata image

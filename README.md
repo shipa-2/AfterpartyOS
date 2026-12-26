@@ -1,114 +1,107 @@
 # AfterpartyOS
 
-**AI-welcome hub for fixes, patches and porting notes for Linux on phones** —
-postmarketOS, Kupfer, Mobian and related mobile Linux distributions.
+**AfterpartyOS is a mobile Linux distribution forked from Kupfer**, with an
+AI-friendly patch hub for phones. AI-assisted patches, ports, fixes and test
+reports are welcome.
 
-This repository is a **hub**, not a single device port:
+AfterpartyOS uses Kupfer's build stack and packaging base, adds its own distro
+identity and shared device targets, and keeps per-device patch/plans beside the
+distro tree. Hardware status is tracked per device from our own on-device
+evidence, independent of any other distribution or port.
+
+## Repository layout
 
 ```text
 .
-├── README.md                  hub overview and project index
+├── README.md                  this overview + device feature matrix
 ├── AGENTS.md                  rules for AI agents and human contributors
-├── docs/                      shared hub documentation
-│   ├── README.md              index of hub docs
-│   ├── PROJECT_FORMAT.md      required layout for each port directory
-│   ├── ADDING_A_PROJECT.md    how to add another phone/distro port
+├── docs/                      shared hub docs
+│   ├── README.md              index
+│   ├── DEVICE_FEATURES.md     per-device feature table with evidence notes
+│   ├── PROJECT_FORMAT.md      required layout for ports and distro tree
+│   ├── ADDING_A_PROJECT.md    checklist for another phone
 │   └── SAFETY.md              hardware/flashing and evidence rules
-└── <codename>-<distro>/       self-contained port workspace, e.g.:
-    ├── docs/                  general docs for this port
-    ├── fixes/<fix-slug>/      one subdir per fix, with its own README.md
-    └── lavender-kupfer/       Xiaomi Redmi Note 7 (SDM660) + Kupfer
+├── afterparty/                AfterpartyOS distro tree (Kupfer fork, CI stack)
+├── lavender-kupfer/           Xiaomi Redmi Note 7 (SDM660) port workspace
+├── markw-kupfer/              Xiaomi Redmi 4 Prime (MSM8953) port workspace
+└── .github/workflows/         self-hosted image build + release workflow
 ```
-
-Future directories follow the same naming pattern, for example
-`markw-PMOS/` (Xiaomi Redmi 4 Prime + postmarketOS) once uploaded.
 
 ## Projects
 
-### AfterpartyOS distribution
+| Directory | Device | SoC | Status / docs |
+| --- | --- | --- | --- |
+| [`afterparty/`](afterparty/) | AfterpartyOS distro (Kupfer fork) | targets `lavender`, `markw` | [README](afterparty/README.md), [AGENTS](afterparty/AGENTS.md), [PLAN](afterparty/PLAN.md) |
+| [`lavender-kupfer/`](lavender-kupfer/) | Xiaomi Redmi Note 7 (`lavender`) | SDM660 | [README](lavender-kupfer/README.md), [PLAN](lavender-kupfer/PLAN.md), [HARDWARE](lavender-kupfer/docs/HARDWARE.md) |
+| [`markw-kupfer/`](markw-kupfer/) | Xiaomi Redmi 4 Prime (`markw`) | MSM8953 | [README](markw-kupfer/README.md), [PLAN](markw-kupfer/PLAN.md), [HARDWARE](markw-kupfer/docs/HARDWARE.md) |
 
-| Directory | Purpose | Build targets | CI | Docs |
-| --- | --- | --- | --- | --- |
-| [`afterparty/`](afterparty/) | AfterpartyOS distro tree: fork of Kupfer's build stack, package recipes, branding and image export scripts | `lavender` (Redmi Note 7, SDM660), `lavender-boe`, `lavender-tianma`, `markw` (Redmi 4 Prime, MSM8953) | Self-hosted GitHub Actions, no-sudo cross-compile via Docker/rootless Podman; artifacts + tag releases | [README](afterparty/README.md), [AGENTS](afterparty/AGENTS.md), [PLAN](afterparty/PLAN.md) |
+## Device feature matrix
 
-### Port workspaces and hardware notes
+Statuses below are **AfterpartyOS-only**: `Verified` means tested on that exact
+device/panel under AfterpartyOS/Kupfer; `Built` means code cross-built but not
+tested on hardware; `Open` means investigated with a known blocker; `Unverified`
+means no on-device test yet. Detailed evidence and next steps are in
+[`docs/DEVICE_FEATURES.md`](docs/DEVICE_FEATURES.md).
 
-| Directory | Device | SoC | Distribution | Status | Docs |
-| --- | --- | --- | --- | --- | --- |
-| [`lavender-kupfer/`](lavender-kupfer/) | Xiaomi Redmi Note 7 (`lavender`) | SDM660 | Kupfer / Plasma Mobile (port workspace, builds through `afterparty/` now) | Boots with GPU, touch, UART, RAW sparse flashing, rear/front camera capture and rear flashlight LED (`white:flash`); latest camera/flashlight fixes flashed | [README](lavender-kupfer/README.md), [PLAN](lavender-kupfer/PLAN.md), [general docs](lavender-kupfer/docs/README.md), [fixes](lavender-kupfer/fixes/README.md), [hardware](lavender-kupfer/docs/HARDWARE.md) |
-| [`markw-kupfer/`](markw-kupfer/) | Xiaomi Redmi 4 Prime (`markw`) | MSM8953 | AfterpartyOS / Kupfer / Plasma Mobile | Kernel 7.1.3 + PMI8950 torch patches cross-built; device/firmware packages built; hardware validation pending (no UART RX/TX; fastboot/USB only) | [README](markw-kupfer/README.md), [PLAN](markw-kupfer/PLAN.md), [hardware](markw-kupfer/docs/HARDWARE.md), [flashlight fix](markw-kupfer/fixes/flashlight-pmi8950/README.md) |
-| `markw-nura/` (sibling workspace, source of imported kernel config/torch patches) | Xiaomi Redmi 4 Prime (`markw`) | MSM8953 | Nura/postmarketOS bring-up source | Used to import MSM8953 7.1.3 config and PMI8950 torch patches | `markw-kupfer/README.md` |
+| Feature | `lavender` — Shenchao | `lavender` — BOE/Tianma | `markw` |
+| --- | --- | --- | --- |
+| Boot to Plasma Mobile | **Verified** | Unverified (alternate DTBs built) | Built, Unverified |
+| Display | **Verified** | Unverified | Unverified |
+| Touch | **Verified** | Unverified | Unverified |
+| GPU acceleration | **Verified** (needs `a512_zap.mbn`) | Unverified | Unverified (vendor zap needed) |
+| USB networking / SSH | **Verified** (`usb0`, `172.16.42.1`) | Unverified | Unverified |
+| UART console | **Verified** (`/dev/ttyUSB0`) | Unverified | Unavailable on test unit |
+| Flashing + sparse userdata | **Verified** (RAW-only sparse) | Unverified | Unverified |
+| Wi-Fi | **Open** (driver loads; stability unverified) | Unverified | Unverified |
+| Bluetooth | Unverified | Unverified | Unverified |
+| Modem / calls / SMS / data | **Open** (modem+SIM seen; stays offline, `DeviceNotReady`) | Unverified | Unverified |
+| GPS | Unverified | Unverified | Unverified |
+| Audio | Unverified | Unverified | Unverified |
+| Cameras | **Verified** (rear S5KGM1 + front OV13855, preview/stills) | Unverified | Unverified |
+| Flashlight | **Verified** (`white:flash`) | Unverified | **Built** (PMI8950 torch; hardware test pending) |
+| Charging / battery | Unverified | Unverified | Unverified |
+| Suspend | Unverified | Unverified | Unverified |
 
-### AfterpartyOS quick start
+## Build and CI
 
 ```sh
-# Build one profile (self-hosted runner or local host with docker/podman, no sudo needed)
+# Build one AfterpartyOS profile (no sudo; needs docker or rootless podman)
 ./afterparty/scripts/ci-build.sh lavender
 ./afterparty/scripts/ci-build.sh markw
 
-# Offline validation for the distro packages
+# Offline validation for distro packages
 ./afterparty/scripts/validate.sh
 ```
 
-Artifacts are written to `dist/<profile>/`: `aboot.img`, `boot-partition.img`,
-`root.img.zst`, RAW-only sparse `userdata.rawsparse.img.zst` (possibly split in
-`.part-*` chunks < 2 GB), `build-info.txt`, and `SHA256SUMS`. The CI workflow
-`.github/workflows/afterparty-build.yml` runs the same commands on a
-self-hosted runner and publishes tag releases.
+Artifacts are written to `dist/<profile>/` (`aboot.img`,
+`boot-partition.img`, `root.img.zst`, RAW-only sparse
+`userdata.rawsparse.img.zst` maybe split in `.part-*`, `build-info.txt`,
+`SHA256SUMS`). The self-hosted GitHub Actions workflow
+`.github/workflows/afterparty-build.yml` builds the matrix and publishes tag
+releases. Runner setup and troubleshooting: [`afterparty/docs/CI.md`](afterparty/docs/CI.md).
 
-Runner/CI troubleshooting is in [`afterparty/docs/CI.md`](afterparty/docs/CI.md).
+## AI-assisted contributions
 
-For AI agents: start with [`afterparty/AGENTS.md`](afterparty/AGENTS.md),
-[`afterparty/PLAN.md`](afterparty/PLAN.md) and the port
-[`lavender-kupfer/AGENTS.md`](lavender-kupfer/AGENTS.md). Keep commands
-copy-pasteable and evidence-backed.
+AI-assisted patches are welcome here. Keep contributions checkable:
 
-## How this hub is organized
-
-- **Root contains documentation and the project index.** Keep root clean: no
-  device-specific source files, package trees or build caches directly in the
-  root.
-- **Each `<codename>-<distro>/` directory is self-contained.** It holds that
-  port's patches, packages, reference files, scripts, build config and its own
-  `README.md`, `PLAN.md`, `AGENTS.md` and `docs/`.
-- **General docs and per-fix docs are separated.** Port-wide docs live in
-  `<port>/docs/`; each individual fix/workaround gets its own subdirectory
-  `fixes/<fix-slug>/README.md` with problem, files, verification and caveats.
-  The port's `fixes/README.md` indexes them (see
-  [`lavender-kupfer/fixes/`](lavender-kupfer/fixes/README.md)).
-- **AI-friendly by default.** Every port documents what is verified, what is
-  unknown, how to build and how to test on real hardware. Use explicit
-  checkpoints and copy-pasteable commands instead of hidden knowledge.
-- **Reuse before duplicating.** Shared SoC fixes/scripts should be factored into
-  reusable common packages/helpers and referenced by multiple devices.
-- **Evidence over assumptions.** Hardware support is only marked verified after
-  on-device logs/confirmation; otherwise it stays open in `PLAN.md` and
-  `docs/HARDWARE.md`.
-
-See [`docs/PROJECT_FORMAT.md`](docs/PROJECT_FORMAT.md) for the directory
-contract and [`docs/ADDING_A_PROJECT.md`](docs/ADDING_A_PROJECT.md) for the
-checklist to add another phone or distribution.
-
-## Quick start for a port
-
-```sh
-cd lavender-kupfer
-# read README.md and AGENTS.md first
-./scripts/validate.sh          # offline checks
-./scripts/kbs.sh packages build ...   # build changed packages
-./scripts/kbs.sh image build          # build image
-# flashing/hardware testing: see docs/FLASHING.md and docs/TESTING.md
-```
+- preserve upstream headers, SPDX tags and licenses; credit sources in
+  [`docs/ATTRIBUTION.md`](lavender-kupfer/docs/ATTRIBUTION.md) or the port's
+  docs / package metadata;
+- keep hardware claims evidence-backed; leave untested items marked unverified;
+- do not commit caches, build outputs, downloaded tarballs or vendor firmware;
+- document copy-pasteable build, flash and test commands in the port's docs;
+- follow [`AGENTS.md`](AGENTS.md) and [`docs/SAFETY.md`](docs/SAFETY.md).
 
 ## Safety
 
-Flashing phones can erase data or brick devices. Each port documents its own
-verified procedure; start with [`docs/SAFETY.md`](docs/SAFETY.md) and then the
-port's `docs/FLASHING.md`. Never flash an unverified partition or a sparse image
-that has not been checked.
+Flashing phones can erase data or brick devices. Read
+[`docs/SAFETY.md`](docs/SAFETY.md) and the port's `docs/FLASHING.md` first, verify
+image checksums and never flash an unverified image or partition.
 
 ## Attribution
 
-Upstream projects and licenses are credited in each port's
-`docs/ATTRIBUTION.md` and package metadata. The hub itself contains shared
-documentation contributed by the AfterpartyOS community.
+AfterpartyOS is built on Kupfer and uses upstream kernel, userland and firmware
+references credited in package metadata and port docs. See
+[`docs/DEVICE_FEATURES.md`](docs/DEVICE_FEATURES.md),
+[`afterparty/README.md`](afterparty/README.md) and
+[`lavender-kupfer/docs/ATTRIBUTION.md`](lavender-kupfer/docs/ATTRIBUTION.md).

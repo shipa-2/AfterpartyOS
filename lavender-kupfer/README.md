@@ -16,7 +16,7 @@ fix has its own subdirectory under `fixes/`.
 
 - Hub repository: `https://github.com/shipa-2/AfterpartyOS`
 - Port directory: `lavender-kupfer/`
-- Planned sibling port: `markw-PMOS/` (uploaded separately later)
+- Sibling port: [`../markw-kupfer/`](../markw-kupfer/) (Xiaomi Redmi 4 Prime, MSM8953)
 
 ## Target hardware
 

@@ -1,0 +1,44 @@
+# Device feature matrix (standalone evidence)
+
+This table is maintained by AfterpartyOS from its own builds and on-device
+checks. It does not inherit status claims from other distributions or port
+trees.
+
+Status key:
+
+- **Verified** — tested on the named device/panel with AfterpartyOS/Kupfer.
+- **Partial** — some functionality works, with named limitations.
+- **Open** — investigated; a blocker is recorded in the port docs.
+- **Built** — cross-built in packages/CI, not yet tested on hardware.
+- **Unverified** — no AfterpartyOS on-device evidence yet.
+
+| Feature | `lavender` Shenchao (SDM660) | `lavender` BOE / Tianma | `markw` (MSM8953) |
+| --- | --- | --- | --- |
+| Boot to Plasma Mobile | Verified — Plasma Mobile boots from Android v0 boot image with appended DTB | Unverified — DTBs/initramfs built only | Built, Unverified — kernel `7.1.3-1` + DTB cross-built; image test pending |
+| Display | Verified — Shenchao panel initializes and renders | Unverified | Unverified — markw DTB built; panel test pending |
+| Touch | Verified — works in Plasma Mobile | Unverified | Unverified — touch nodes need hardware check |
+| GPU acceleration | Verified — Adreno acceleration with `a512_zap.mbn` in initramfs; software fallback without it | Unverified | Unverified — vendor `a506_zap.mdt`/`.b02` must come from phone |
+| USB networking / SSH | Verified — `usb0` SSH at `172.16.42.1` used for debugging | Unverified | Unverified |
+| UART console | Verified — `/dev/ttyUSB0`, 115200 8N1 | Unverified | Unavailable on the test unit (no RX/TX wired) |
+| Flashing | Verified — `boot` + `vbmeta` + RAW-only sparse `userdata`; `make_sparse.py`/`check_sparse.py` verified | Unverified | Unverified — do not flash unverified artifacts |
+| Wi-Fi | Open — WCN3990/ath10k driver loads, but stability/crash-spam unverified | Unverified | Unverified |
+| Bluetooth | Unverified | Unverified | Unverified |
+| Modem / calls / SMS / data | Open — ModemManager sees modem, IMEI, SIM in slot 2 and `rmnet_ipa0`, but DMS stays `offline` with `DeviceNotReady`; calls/data do not work yet | Unverified | Unverified |
+| GPS | Unverified | Unverified | Unverified |
+| Audio | Unverified end-to-end | Unverified | Unverified |
+| Cameras | Verified — rear S5KGM1 + front OV13855 probe, capture, binned preview, full-res stills and rotation (270°/90°) accepted in Plasma Camera | Unverified | Unverified |
+| Flashlight | Verified — LED `white:flash` on/off works; Plasma tile check previously pending | Unverified | Built — PMI8950 dual-channel torch driver (`leds-qcom-pmi8950-torch.ko`) and DTB `white:flash` node cross-built; hardware test pending |
+| Charging / battery | Unverified end-to-end | Unverified | Unverified |
+| Suspend | Unverified | Unverified | Unverified |
+
+## Evidence and links
+
+- `lavender` details: [`../lavender-kupfer/docs/HARDWARE.md`](../lavender-kupfer/docs/HARDWARE.md),
+  [`../lavender-kupfer/PLAN.md`](../lavender-kupfer/PLAN.md)
+- `markw` details: [`../markw-kupfer/docs/HARDWARE.md`](../markw-kupfer/docs/HARDWARE.md),
+  [`../markw-kupfer/PLAN.md`](../markw-kupfer/PLAN.md)
+- Build status and CI: [`../afterparty/PLAN.md`](../afterparty/PLAN.md)
+
+When a check passes on hardware, update this table together with the port's
+`PLAN.md`, `docs/HARDWARE.md` and (if it is a reusable fix) a
+`fixes/<slug>/README.md`.

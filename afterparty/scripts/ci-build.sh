@@ -109,6 +109,15 @@ else
         afterparty-builder:local debugfs -R "dump /aboot.img /dist/aboot.img" /in/boot.img >/dev/null 2>&1
 fi
 [ -s "$DIST/aboot.img" ] || { echo "ERROR: failed to extract aboot.img" >&2; exit 1; }
+# lk2nd devices (e.g. markw) also carry a complete lk2nd+qhypstub+Android
+# image as /aboot.bin in the boot filesystem; export it when present.
+if command -v debugfs >/dev/null 2>&1; then
+    debugfs -R "dump /aboot.bin $DIST/aboot.bin" "$IMG_BOOT" >/dev/null 2>&1 || true
+else
+    docker run --rm -v "$IMG_BOOT:/in/boot.img:ro" -v "$DIST:/dist" \
+        afterparty-builder:local sh -c 'debugfs -R "dump /aboot.bin /dist/aboot.bin" /in/boot.img' >/dev/null 2>&1 || true
+fi
+if [ ! -s "$DIST/aboot.bin" ]; then rm -f "$DIST/aboot.bin"; fi
 cp "$IMG_BOOT" "$DIST/boot-partition.img"
 
 # Generate the RAW-only sparse userdata image and verify it against full.img.

@@ -2,6 +2,7 @@
 
 Shared documentation for the AfterpartyOS porting hub.
 
+- [`DEVICE_FEATURES.md`](DEVICE_FEATURES.md) — standalone per-device feature matrix and evidence links
 - [`PROJECT_FORMAT.md`](PROJECT_FORMAT.md) — required layout and documentation
   contract for each `<codename>-<distro>/` directory.
 - [`ADDING_A_PROJECT.md`](ADDING_A_PROJECT.md) — checklist for adding another

@@ -3,13 +3,14 @@ _nodeps=true
 pkgname=device-msm8953-xiaomi-markw
 pkgdesc="Xiaomi Redmi 4 Prime (AfterpartyOS)"
 pkgver=0.1
-pkgrel=1
+pkgrel=2
 _arches=specific
 arch=(aarch64)
 license=(MIT)
 depends=(
     device-msm8953-common
     firmware-msm8953-xiaomi-markw
+    boot-qhypstub-git
     qbootctl
     q6voiced
 )
@@ -18,7 +19,7 @@ source=(
     machine-info
 )
 sha256sums=(
-    f29207b2cb871eb33345d916e946369d1451ba1e932db373abc92c9ca9b76053
+    70ffb765892f1dd91be66286b6add890e7347343eb0c9e03309546255af2b015
     d147c7f34bf22c96b4ae12127885559ac4c52f70e9e632e0eb8b963eb2b32d95
 )
 

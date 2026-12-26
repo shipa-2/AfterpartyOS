@@ -10,11 +10,11 @@ RX/TX assumption.
 
 | Checkpoint | Status |
 | --- | --- |
-| CP1 — Import markw kernel config + PMI8950 torch patches from `markw-nura` | done |
+| CP1 — Import markw kernel config + PMI8950 torch patches | done |
 | CP2 — Cross-build `linux-msm8953` 7.1.3 + markw DTB + torch module | done on host x86_64; `linux-msm8953-7.1.3-1` built |
 | CP3 — Build markw device + firmware placeholder packages | done on host; `device-msm8953-xiaomi-markw-0.1-1`, `firmware-msm8953-xiaomi-markw-0.1-1` |
-| CP4 — Build flashable markw image via AfterpartyOS pipeline | local/CI build in progress |
-| CP5 — Verify boot/display/touch on markw hardware | pending (fastboot device not enumerated during last check) |
+| CP4 — Build flashable markw image via AfterpartyOS pipeline | local KBS host build done (`msm8953-xiaomi-markw-plasma-mobile-full.img`, complete `aboot.bin` with qhypstub/lk2nd); CI run pending |
+| CP5 — Verify boot/display/touch on markw hardware | pending (fastboot device not enumerated during last check; local image built, unflashed) |
 | CP6 — Verify flashlight/torch (`white:flash`) on hardware | pending |
 | CP7 — Verify Wi-Fi/Bluetooth/audio/modem/GPS/camera/charger/suspend | pending |
 | CP8 — Add real vendor GPU zap firmware to a private/production image | pending |
@@ -32,10 +32,14 @@ RX/TX assumption.
 ## Open questions / next steps
 
 - [ ] Check markw in fastboot (`fastboot devices -l`) and capture `getvar`
-  product/partition details when connected.
-- [ ] Verify image boots with display/touch; note that Nura's markw DTS has
-  display via simpleframebuffer/new panels and touch nodes disabled in the
-  snapshot; test and import any missing Nura DTS/panel/touch patches if needed.
+  product/partition details when connected; local image is at
+  `lavender-kupfer/.cache/images/msm8953-xiaomi-markw-plasma-mobile-full.img`
+  (built 2026-12-26, not yet flashed).
+- [x] Include `boot-qhypstub-git` dependency so lk2nd `aboot.bin` is complete
+  (41,748,480 bytes; boot filesystem contains lk2nd.img, qhypstub.bin and aboot.img).
+- [ ] Verify image boots with display/touch; check the markw DTS for
+  simpledrm/panel and touch node wiring; add any missing patches from on-device
+  logs.
 - [ ] Test torch via `multi_intensity` / `brightness` on `/sys/class/leds/white:flash`.
 - [ ] Obtain `a506_zap.mdt` and `a506_zap.b02` from the phone's own firmware for
   GPU acceleration; do not commit vendor files.

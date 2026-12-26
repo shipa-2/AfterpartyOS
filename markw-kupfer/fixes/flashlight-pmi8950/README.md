@@ -1,6 +1,6 @@
 # PMI8950 flashlight/torch fix for markw
 
-Imported from the `markw-nura` bring-up work into AfterpartyOS/Kupfer.
+Ported into AfterpartyOS/Kupfer from the markw bring-up patches.
 
 ## Problem
 
@@ -21,7 +21,7 @@ Kernel package `linux/msm8953` (7.1.3-r0) includes:
    enables `&pmi8950_flash_led` in `msm8953-xiaomi-markw.dts` with
    `label = "white:flash"` and `qcom,torch-max-microamp = <50000>;`.
 3. `extra_config`: `CONFIG_LEDS_QCOM_PMI8950_TORCH=m` (and the existing
-   `CONFIG_LEDS_CLASS_MULTICOLOR=m` in the Nura config).
+   `CONFIG_LEDS_CLASS_MULTICOLOR=m` in the markw kernel config).
 
 ## Verification
 

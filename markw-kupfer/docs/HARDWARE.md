@@ -1,19 +1,27 @@
-# markw hardware status (AfterpartyOS/Kupfer)
+# markw hardware status (AfterpartyOS / Kupfer)
 
-No UART RX/TX is connected on the tested Redmi 4 Prime unit, so every entry
-below requires fastboot/USB/SSH or on-device evidence.
+Standalone AfterpartyOS feature table for the Xiaomi Redmi 4 Prime (`markw`,
+MSM8953). No UART RX/TX is wired on the test unit, so every entry requires
+fastboot/USB/SSH or on-device evidence.
 
-| Subsystem | Hardware | Status on AfterpartyOS | Notes |
-| --- | --- | --- | --- |
-| SoC | Qualcomm MSM8953 (Snapdragon 625) | Kernel cross-built | `linux-msm8953 7.1.3-1` |
-| RAM / storage | 3/4 GB RAM, eMMC, microSD | Untested | deviceinfo uses `/dev/disk/by-partlabel/userdata`, `/dev/mmcblk1` for microSD; verify on phone |
-| Display | 1080×1920 panel | Untested | Nura kernel source uses markw DTB; check panel/simpledrm logs via USB |
-| Touch | markw touchscreen | Untested | Nura DTS snapshot has touch nodes disabled; may need port-specific bring-up |
-| Flashlight | PMI8950 dual-channel flash/torch | Driver+DT built, hardware test pending | label `white:flash`; see `fixes/flashlight-pmi8950/README.md` |
-| GPU | Adreno 506 | Untested | vendor `a506_zap.mdt`/`.b02` not included in placeholder firmware package |
-| Wi-Fi / Bluetooth | WCN3680-class combo | Untested | Needs real device test |
-| Modem / calls / SMS / data | MSM8953 modem | Untested | Follow `afterparty` and lavender modem notes where applicable |
-| Audio | AW8738 speaker amp, WCD codec | Untested | Nura kernel config has AW8738; UCM not ported yet |
-| Cameras | S5K3L8 rear, OV5670 front | Untested | Nura config enables drivers; userspace camera stack untested |
-| Charger / battery | PMI8950 SMBCHG / fuel gauge | Untested | Nura config enables drivers |
-| Suspend / buttons / sensors | various | Untested | Import from `markw-nura` after boot verification |
+| Feature | Status | Evidence / notes |
+| --- | --- | --- |
+| Boot to Plasma Mobile | Built, Unverified | `linux-msm8953 7.1.3-1` + `msm8953-xiaomi-markw.dtb` cross-built; local full image + lk2nd `aboot.bin` built; hardware test pending |
+| Display | Unverified | 1080x1920 panel; markw DTB built |
+| Touch | Unverified | touch node/status needs on-device validation |
+| GPU acceleration | Unverified | Adreno 506; vendor `a506_zap.mdt` / `a506_zap.b02` required from phone firmware |
+| USB networking / SSH | Unverified | planned debug channel (no UART) |
+| UART console | Unavailable | no RX/TX wired |
+| Flashing | Unverified | test image and checksums before fastboot |
+| Wi-Fi / Bluetooth | Unverified | combo drivers enabled in kernel config |
+| Modem / calls / SMS / data | Unverified | test after boot |
+| GPS | Unverified | test after boot |
+| Audio | Unverified | AW8738 speaker amp + WCD codec in config; userspace UCM not ported |
+| Cameras | Unverified | S5K3L8 rear / OV5670 front drivers in config; userspace not tested |
+| Flashlight | Built, Unverified | PMI8950 dual-channel torch driver and `white:flash` DTB node in kernel package; hardware test pending |
+| Charging / battery | Unverified | PMI8950 SMBCHG / fuel gauge drivers in config |
+| Suspend | Unverified | test after boot |
+
+See [`../../docs/DEVICE_FEATURES.md`](../../docs/DEVICE_FEATURES.md) for the
+all-device matrix and [`../../afterparty/PLAN.md`](../../afterparty/PLAN.md)
+for build/CI checkpoints.

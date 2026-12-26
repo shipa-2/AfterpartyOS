@@ -76,7 +76,7 @@ commands, firmware paths) for another agent to reproduce the result.
 ## Naming
 
 - Use `<codename>-<distro>` where codename is the device codename (e.g.
-  `lavender`, `markw`) and distro is the target (e.g. `kupfer`, `PMOS`).
+  `lavender`, `markw`) and distro is the target (e.g. `kupfer`, `afterparty`).
 - Keep directory names unique; put variants (panel revisions) inside the port
   as profiles/packages, not as separate top-level ports.
 - Update the root `README.md` table whenever a port is added or its status
