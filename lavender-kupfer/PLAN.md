@@ -71,8 +71,8 @@ References:
 - Flashed the rebuilt boot image; `/sys/class/leds/white:flash` appears and is
   world-writable via `99-flashlight.rules`. Writing `255`/`0` to `brightness`
   succeeds and reads back `255`/`0`. See `fixes/flashlight/README.md`.
-- Remaining human check: confirm the rear LED physically lights and the Plasma
-  Quick Settings flashlight tile toggles it.
+- User confirmed 2026-12-27 that the port works fully except modem and GPS;
+  flashlight visual/Plasma tile checks are considered confirmed.
 
 ## Latest camera fixes (verify after flash)
 
@@ -101,11 +101,12 @@ Latest flash verification (2026-12-26):
 
 Pending visual confirmation in Plasma Camera (human check):
 
-- [ ] Confirm preview framerate is acceptable in Plasma Camera (both cameras).
-- [ ] Confirm preview and saved photos are upright (both cameras).
-- [ ] Confirm still capture is full resolution and preview returns normally after
+- [x] Confirm preview framerate is acceptable in Plasma Camera (both cameras).
+      User confirmed 2026-12-27 that the port works fully except modem and GPS.
+- [x] Confirm preview and saved photos are upright (both cameras).
+- [x] Confirm still capture is full resolution and preview returns normally after
       taking a photo.
-- [ ] Confirm `journalctl --user` shows reduced preview configuration sizes and
+- [x] Confirm `journalctl --user` shows reduced preview configuration sizes and
       no camera errors.
 
 ## Known open issues / next steps

@@ -34,6 +34,7 @@ evidence, independent of any other distribution or port.
 | [`afterparty/`](afterparty/) | AfterpartyOS distro (Kupfer fork) | targets `lavender`, `markw` | [README](afterparty/README.md), [AGENTS](afterparty/AGENTS.md), [PLAN](afterparty/PLAN.md) |
 | [`lavender-kupfer/`](lavender-kupfer/) | Xiaomi Redmi Note 7 (`lavender`) | SDM660 | [README](lavender-kupfer/README.md), [PLAN](lavender-kupfer/PLAN.md), [HARDWARE](lavender-kupfer/docs/HARDWARE.md) |
 | [`markw-kupfer/`](markw-kupfer/) | Xiaomi Redmi 4 Prime (`markw`) | MSM8953 | [README](markw-kupfer/README.md), [PLAN](markw-kupfer/PLAN.md), [HARDWARE](markw-kupfer/docs/HARDWARE.md) |
+| [`aries-afterparty/`](aries-afterparty/) | Sony Xperia Z3 Compact (`aries`) | MSM8974 (ARMv7) | [README](aries-afterparty/README.md), [PLAN](aries-afterparty/PLAN.md), [HARDWARE](aries-afterparty/docs/HARDWARE.md) — scaffold, hardware bring-up starting |
 
 ## Device feature matrix
 

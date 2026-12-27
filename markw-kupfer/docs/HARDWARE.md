@@ -20,7 +20,7 @@ Last hardware run: 2026-12-26/27 on the test unit (serial `e2d5c4b27d93`).
 | GPS | Unverified | test pending |
 | Audio | Unverified | AW8738 speaker amp + WCD codec in config; userspace UCM test pending |
 | Cameras | Unverified | S5K3L8 rear / OV5670 front drivers in config; userspace test pending |
-| Flashlight | **Partial** | PMI8950 driver loaded; LED currently registers as `white:torch`; `multi_intensity` `4 4` and `brightness` 4→0 toggle successfully. Patch `0005` makes the driver use DT label `white:flash`; rebuild/visual check pending. Battery was at 3.49 V / 1% (charging) during the test. |
+| Flashlight | **Partial** | PMI8950 driver loaded; LED currently registers as `white:torch`; `multi_intensity` `4 4` and `brightness` 4→0 toggle successfully. Patch `0005` makes the driver use DT label `white:flash`; rebuild/visual check pending. Battery was heavily discharged (3.49 V / 1% charging during test); lockscreen bootloop may be a low-battery brownout. |
 | Charging / battery | Unverified | power supply reports `Battery` / `USB` and `Charging`; endurance test pending. Keep charger connected while testing. |
 | Suspend | Unverified | test pending |
 

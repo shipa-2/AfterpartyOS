@@ -43,7 +43,10 @@ RX/TX assumption.
   hardcodes it in `0001`; patch `0005` honors the DT label `white:flash`).
   `multi_intensity = "4 4"`, `brightness = 4` -> `0` works in sysfs.
 - **Battery:** 3.49 V / 1%, `Charging`; earlier USB dropouts coincided with
-  near-empty battery. Keep the phone on USB power during heavy bring-up.
+  near-empty battery. The user later found the phone heavily discharged; the
+  lockscreen bootloop may be a low-battery brownout rather than only a software
+  loop. Charge it powered off to a healthy level before retesting, and keep it
+  on USB power during heavy bring-up.
 
 ## Fixes in the kernel package
 
